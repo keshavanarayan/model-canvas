@@ -1,0 +1,167 @@
+<!-- Unified Linking Modal: Available Projects + Active Linked Models -->
+<div id="modal-link-project" class="overlay hidden">
+  <div class="link-modals-dual-container">
+    <!-- Left Modal: Link Available Saved Project -->
+    <div class="modal modal-md link-modal-card">
+      <div class="modal-header">
+        <div class="modal-header-row">
+          <div class="modal-header-title-group">
+            <div class="modal-icon-badge">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+              </svg>
+            </div>
+            <h3 class="modal-title">Link Saved Project</h3>
+          </div>
+          <button id="btn-close-link-modal-corner" class="icon-btn sm" title="Close (Escape)" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <p class="modal-subtitle">Select a saved project from cloud storage to overlay into the current 3D scene.</p>
+      </div>
+
+      <div class="modal-body">
+        <div id="link-projects-list" class="saved-projects-list">
+          <p class="no-projects-msg">Loading saved projects...</p>
+        </div>
+      </div>
+
+      <div class="modal-footer modal-footer-equal">
+        <button class="pill-btn secondary" id="btn-close-link-modal">Cancel</button>
+        <button class="pill-btn primary" id="btn-link-modal-add-new">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Add New Model</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Modal: Previously and Currently Linked Models -->
+    <div class="modal modal-md link-modal-card" id="modal-active-links-panel">
+      <div class="modal-header">
+        <div class="modal-header-row">
+          <div class="modal-header-title-group">
+            <div class="modal-icon-badge">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+            </div>
+            <h3 class="modal-title">Active Linked Models</h3>
+          </div>
+          <span class="active-links-count-pill" id="active-links-header-count">0 Linked</span>
+        </div>
+        <p class="modal-subtitle">Previously and currently linked models for this project.</p>
+      </div>
+
+      <div class="modal-body modal-body-stack">
+        <div id="active-linked-models-list" class="active-linked-models-list">
+          <!-- Dynamically populated linked model cards -->
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="pill-btn secondary btn-full-width" id="btn-close-active-links">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Save Linked Models Prompt Modal -->
+<div id="modal-save-links" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal modal-md">
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <div class="modal-icon-badge save-links-badge-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+          </div>
+          <h3 class="modal-title">Save Linked Models</h3>
+        </div>
+        <button id="btn-close-save-links-corner" class="icon-btn sm" title="Close (Escape)" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-subtitle">Save linked models to the parent project before exiting the 3D view?</p>
+    </div>
+
+    <div class="modal-body modal-body-stack">
+      <div class="save-links-parent-banner">
+        <div class="save-links-parent-info">
+          <span class="save-links-parent-label">Parent Project</span>
+          <h4 id="save-links-parent-name" class="save-links-parent-title">Parent Project Name</h4>
+        </div>
+        <span class="save-links-badge-pill">Parent</span>
+      </div>
+
+      <div class="modal-form-group">
+        <label class="panel-label">Linked Models in Session</label>
+        <div id="save-links-list" class="save-links-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer save-links-footer">
+      <button class="pill-btn secondary" id="btn-cancel-save-links">Cancel</button>
+      <button class="pill-btn secondary" id="btn-discard-save-links">Don't Save</button>
+      <button class="pill-btn primary" id="btn-confirm-save-links">Save &amp; Exit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Load Linked Models Confirmation Modal -->
+<div id="modal-load-links-prompt" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal modal-md">
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <div class="modal-icon-badge">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+          </div>
+          <h3 class="modal-title">Load Linked Models</h3>
+        </div>
+        <button id="btn-close-load-links-corner" class="icon-btn sm" title="Close (Escape)" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-subtitle" id="load-links-modal-subtitle">This project has linked models. Select which models to load into the 3D scene.</p>
+    </div>
+
+    <div class="modal-body modal-body-stack">
+      <div class="load-links-header-actions">
+        <span class="load-links-count" id="load-links-count">0 models available</span>
+        <button type="button" class="load-links-toggle-all-btn" id="btn-load-links-toggle-all">Select All</button>
+      </div>
+
+      <div class="modal-form-group">
+        <div id="load-links-checkbox-list" class="load-links-list">
+          <!-- Dynamically populated checkbox rows -->
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer modal-footer-equal">
+      <button class="pill-btn secondary" id="btn-load-links-skip">Skip</button>
+      <button class="pill-btn primary" id="btn-load-links-confirm">Load Selected</button>
+    </div>
+  </div>
+</div>

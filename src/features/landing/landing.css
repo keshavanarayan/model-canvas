@@ -1,0 +1,1123 @@
+/* Landing Feature Styles */
+/* 20 : 30 : 50 width ratio for Local : Cloud : Saved Projects on desktop */
+@media (min-width: 901px) {
+    #local-load-section {
+        flex: 20 1 0px !important;
+        padding: 40px 20px !important;
+    }
+
+    #cloud-load-section {
+        flex: 30 1 0px !important;
+        padding: 40px 24px !important;
+    }
+
+    #saved-projects-section {
+        flex: 50 1 0px !important;
+        padding: 40px 28px !important;
+    }
+}
+
+.empty-state-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin-top: auto;
+}
+
+.empty-state-footer .open-btn {
+    align-self: center;
+}
+
+.empty-state-footer-list {
+    align-items: stretch;
+}
+
+.cloud-load-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: var(--fs-sm, 0.8125rem);
+}
+
+.cloud-load-btn:disabled,
+.cloud-load-btn.disabled {
+    opacity: 0.65;
+    cursor: default;
+    pointer-events: none;
+}
+
+.cloud-load-badge {
+    font-size: 10px;
+    color: var(--muted);
+    margin-left: 4px;
+}
+
+.url-input-container {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 12px;
+    animation: slideDown 0.2s ease-out;
+}
+
+.url-input-container .url-input {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.cloud-url-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    width: 100%;
+}
+
+.cloud-url-actions .pill-btn {
+    flex: 1;
+    justify-content: center;
+}
+
+.cloud-guides-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.cloud-guides-label {
+    font-size: var(--fs-xs, 0.75rem);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.cloud-guides-row {
+    flex-wrap: wrap;
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.cloud-guide-pill {
+    flex: 1;
+    justify-content: center;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 0 10px;
+    gap: 8px;
+}
+
+.cloud-guide-pill:disabled,
+.cloud-guide-pill.disabled {
+    opacity: 0.55;
+    cursor: default;
+    pointer-events: none;
+}
+
+.cloud-guide-brand-icon {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+
+.privacy-info-icon-btn {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    margin-left: 6px;
+    position: relative;
+    top: -1px;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.privacy-info-icon-btn:hover {
+    color: var(--fg);
+    transform: scale(1.15);
+}
+
+.privacy-modal-card {
+    max-width: 520px;
+}
+
+.privacy-points-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.privacy-point-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--hover);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm, 8px);
+    padding: 12px 14px;
+    text-align: left;
+}
+
+.privacy-point-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success, #10b981);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.privacy-point-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--fg);
+    margin-bottom: 2px;
+}
+
+.privacy-point-desc {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+.privacy-analytics-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--fg);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.privacy-analytics-choice input {
+    margin: 2px 0 0;
+}
+
+.privacy-retention-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.saved-projects-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+
+.saved-projects-header h2 {
+    margin: 0;
+}
+
+.saved-projects-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 2px 6px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.saved-projects-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.search-input-icon {
+    position: absolute;
+    left: 8px;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.saved-projects-search-input {
+    width: 100%;
+    height: 28px;
+    padding: 0 24px 0 26px;
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    color: var(--fg);
+    background: var(--hover);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm, 8px);
+    outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    box-sizing: border-box;
+}
+
+.saved-projects-search-input:focus {
+    border-color: var(--fg);
+    background: var(--card);
+}
+
+.saved-projects-search-input::placeholder {
+    color: var(--muted);
+}
+
+.saved-projects-search-wrap #btn-clear-project-search {
+    position: absolute;
+    right: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.saved-projects-search-wrap #btn-clear-project-search:hover {
+    color: var(--fg);
+    background: var(--hover);
+}
+
+.saved-projects-filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 2px 2px 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.saved-projects-filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+}
+
+.saved-projects-sort-wrap {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.saved-projects-sort-select {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: var(--r-sm, 6px);
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--fg);
+    cursor: pointer;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.saved-projects-sort-select:hover {
+    background: var(--hover);
+}
+
+.project-filter-pill {
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+.project-filter-pill:hover {
+    color: var(--fg);
+    background: var(--hover);
+}
+
+.project-filter-pill.active {
+    background: var(--active-bg, #18181b);
+    color: var(--active-fg, #ffffff);
+    border-color: transparent;
+}
+
+.saved-projects-reload-btn {
+    gap: 6px !important;
+    font-size: 11px !important;
+    padding: 0 10px !important;
+    height: 28px !important;
+    flex-shrink: 0;
+}
+
+.reload-icon-spin {
+    transition: transform 0.4s;
+}
+
+/* ── Drag and Drop Overlay Removed ── */
+.file-drop-overlay,
+.file-drop-card {
+    display: none !important;
+}
+
+.legacy-drop-unused {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay, 4000);
+    background: rgba(244, 244, 245, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.file-drop-card {
+    background: var(--card);
+    border: 2px dashed var(--fg);
+    border-radius: var(--r-lg, 16px);
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-md);
+    transform: scale(1.02);
+    transition: transform 0.2s ease;
+}
+
+.file-drop-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--fg);
+}
+
+.file-drop-title {
+    font-size: var(--fs-xl, 1.25rem);
+    font-weight: var(--fw-semibold, 600);
+    color: var(--fg);
+}
+
+.file-drop-sub {
+    font-size: var(--fs-sm, 0.8125rem);
+    color: var(--muted);
+}
+
+/* ── Zoho WorkDrive Interactive Browser ── */
+.zoho-browser-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 380px;
+}
+
+.zoho-browser-path {
+    font-size: 11.5px;
+    color: var(--muted);
+    padding: 4px 8px;
+    background: var(--hover);
+    border-radius: var(--r-sm, 8px);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.zoho-file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    max-height: 280px;
+    padding-right: 4px;
+}
+
+.zoho-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm, 8px);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: left;
+}
+
+.zoho-item-row:hover {
+    background: var(--hover);
+    border-color: var(--fg);
+}
+
+.zoho-item-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+.zoho-item-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.zoho-item-meta {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.zoho-item-meta.badge-team {
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-weight: 500;
+}
+
+.zoho-item-meta.badge-private {
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-weight: 500;
+}
+
+.zoho-folder-icon-team {
+    stroke: #059669;
+}
+
+.zoho-folder-icon-private {
+    stroke: var(--fg);
+}
+
+.zoho-empty-msg {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    padding: 24px 0;
+}
+
+/* ── Google Drive Picker Account Banner ── */
+#picker-account-banner {
+    position: fixed;
+    z-index: 2147483647;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px 5px 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+    font-family: var(--font-sans, Inter, sans-serif);
+    font-size: 13px;
+    color: var(--fg);
+    pointer-events: auto;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    visibility: hidden;
+}
+
+.picker-account-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.picker-account-logo {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+}
+
+.picker-account-email {
+    font-weight: 500;
+    color: var(--fg);
+    font-size: 13px;
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.picker-account-switch-btn {
+    background: var(--hover);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3.5px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--fg);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.picker-account-switch-btn:hover {
+    background: rgba(0, 0, 0, 0.09);
+    border-color: rgba(0, 0, 0, 0.18);
+}
+
+.picker-account-close-btn {
+    background: var(--hover);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.picker-account-close-btn:hover {
+    background: rgba(0, 0, 0, 0.09);
+    color: var(--fg);
+    border-color: rgba(0, 0, 0, 0.18);
+}
+
+/* Ensure Zoho picker modal is elevated above the loading overlay (z-index 4000) and viewport centered */
+#modal-zoho-picker {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+}
+
+.zoho-empty-msg {
+    color: var(--muted);
+    padding: 16px;
+}
+
+.zoho-empty-msg p {
+    margin: 0;
+}
+
+.zoho-empty-msg .zoho-empty-sub {
+    margin-bottom: 8px;
+}
+
+.zoho-empty-msg .zoho-empty-detail {
+    font-size: 11px;
+    opacity: 0.8;
+    margin-bottom: 12px;
+}
+
+.zoho-empty-msg .zoho-empty-hint {
+    font-size: 11.5px;
+}
+
+/* Ensure Egnyte picker modal is elevated above the loading overlay and viewport centered */
+#modal-egnyte-picker {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+}
+
+.egnyte-notice-callout {
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm, 6px);
+    padding: 6px 10px;
+    margin-top: 8px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--fg);
+    text-align: left;
+}
+
+.egnyte-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.egnyte-field-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    text-align: left;
+}
+
+.egnyte-auth-gate-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.egnyte-auth-prompt {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.egnyte-divider-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+}
+
+.egnyte-divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.egnyte-divider-text {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+}
+
+.egnyte-browser-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 380px;
+}
+
+.egnyte-browser-path {
+    font-size: 11.5px;
+    color: var(--muted);
+    padding: 6px 10px;
+    background: var(--hover);
+    border-radius: var(--r-sm, 8px);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.egnyte-file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    max-height: 280px;
+    padding-right: 4px;
+}
+
+.egnyte-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm, 8px);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: left;
+}
+
+.egnyte-item-row:hover {
+    background: var(--hover);
+    border-color: var(--fg);
+}
+
+.egnyte-item-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+.egnyte-item-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.egnyte-item-meta {
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.egnyte-empty-msg {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    padding: 24px 0;
+}
+
+.egnyte-modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.egnyte-footer-status-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.egnyte-account-status {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* Ensure Dropbox picker modal is elevated above the loading overlay and viewport centered */
+#modal-dropbox-picker {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+}
+
+.dropbox-notice-callout {
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm, 6px);
+    padding: 6px 10px;
+    margin-top: 8px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--fg);
+    text-align: left;
+}
+
+.dropbox-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dropbox-field-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    text-align: left;
+}
+
+.sharepoint-notice-callout {
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm, 6px);
+    padding: 6px 10px;
+    margin-top: 8px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--fg);
+    text-align: left;
+}
+
+.sharepoint-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sharepoint-field-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    text-align: left;
+}
+
+.sharepoint-actions-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+    margin-top: 4px;
+}
+
+.sharepoint-actions-row .pill-btn {
+    flex: 1;
+    justify-content: center;
+}
+
+/* Landscape Phone Guard for Cloud Button Grid (AGENTS.md guidelines) */
+@media (max-height: 600px) and (orientation: landscape) {
+    #cloud-load-section .cloud-load-btn {
+        margin-bottom: 4px;
+    }
+}
+
+/* Zoho WorkDrive Picker Dialog Styles */
+.zoho-modal-icon {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.zoho-notice-callout {
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm, 6px);
+    padding: 6px 10px;
+    margin-top: 8px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--fg);
+    text-align: left;
+}
+
+.zoho-auth-gate-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    padding: 16px 0;
+}
+
+.zoho-auth-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.zoho-region-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.zoho-region-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.zoho-region-select {
+    width: auto;
+    min-width: 160px;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.zoho-login-btn {
+    align-self: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.zoho-btn-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.zoho-modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.zoho-footer-status-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.zoho-account-status-text {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.zoho-logout-btn {
+    height: 24px;
+    padding: 0 8px;
+    font-size: 10.5px;
+    line-height: 1;
+}
+
+/* Google Drive Modals Styles */
+.gdrive-modal-icon {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.gdrive-connect-body {
+    text-align: center;
+    padding: 18px 0;
+}
+
+.gdrive-connect-title {
+    font-size: 13px;
+    color: var(--fg);
+    margin: 0 0 6px 0;
+    font-weight: 500;
+}
+
+.gdrive-connect-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 20px 0;
+    line-height: 1.5;
+}
+
+.gdrive-signin-btn {
+    justify-content: center;
+    gap: 8px;
+}
+
+.gdrive-btn-icon {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+}
+
+.gdrive-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.gdrive-account-body {
+    text-align: center;
+    padding: 16px 0;
+}
+
+.gdrive-account-title {
+    font-size: 13px;
+    color: var(--fg);
+    margin: 0 0 8px 0;
+}
+
+.gdrive-account-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 16px 0;
+}
+
+.gdrive-account-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+}
+
+.gdrive-action-btn {
+    justify-content: center;
+}
+
+.gdrive-disconnect-btn {
+    justify-content: center;
+    color: #ef4444;
+}
+
+.cloud-guide-pill:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.cloud-guide-pill-soon {
+    font-size: 9px;
+    color: var(--muted);
+    margin-left: 3px;
+}
+
+
+
+
+
+/* Egnyte Advanced Accordion */
+.egnyte-advanced-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+}
+
+.egnyte-accordion-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 6px 4px;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+.egnyte-accordion-toggle:hover {
+    color: var(--fg);
+}
+
+.egnyte-chevron-icon {
+    transition: transform 0.2s ease;
+}
+
+.egnyte-accordion-toggle[aria-expanded="true"] .egnyte-chevron-icon {
+    transform: rotate(180deg);
+}
+
+.egnyte-accordion-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 4px;
+}

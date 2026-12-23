@@ -1,0 +1,51 @@
+<div class="issue-page {{PAGE_CLASS}}">
+    <!-- Header banner -->
+    <div class="page-header">
+        <div class="page-header-left">
+            <div class="page-header-title">{{PROJECT_NAME}} &mdash; Issue #{{INDEX}}</div>
+            <div class="page-header-sub">Generated: {{DATE}}</div>
+        </div>
+        <div class="brand-badge">
+            {{PREVUE_LOGO}}
+            <div class="brand-text">
+                <div class="brand-name">PREVUE</div>
+                <div class="brand-tag">3D Cloud Review Suite</div>
+            </div>
+        </div>
+    </div>
+    <div class="page-divider"></div>
+
+    <!-- Issue content -->
+    {{SNAPSHOT}}
+
+    <div class="issue-meta-row">
+        <div class="issue-index">#{{INDEX}}</div>
+        <div class="issue-title-block">
+            <h2 class="issue-title">{{TITLE}}</h2>
+            <div class="issue-meta">
+                <span>By <strong>{{AUTHOR}}</strong>{{AUTHOR_EMAIL}}</span>
+                <span class="meta-sep">·</span>
+                <span>{{CREATED}}</span>
+                <span class="meta-sep">·</span>
+                <span>Assignee: {{ASSIGNEE}}</span>
+            </div>
+        </div>
+        {{STATUS}}
+    </div>
+
+    <div class="issue-coords">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        3D Pin &mdash; {{COORDS}}
+    </div>
+
+    {{DESCRIPTION}}
+
+    {{MARKUP}}
+
+    <div class="issue-footer">
+        Issue {{INDEX}} of {{TOTAL}} &nbsp;·&nbsp; Prevue 3D Cloud Review &nbsp;·&nbsp; Spacio Techtonics
+    </div>
+</div>

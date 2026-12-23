@@ -1,0 +1,52 @@
+<!-- SharePoint & OneDrive Cloud Model Loader Modal -->
+<div id="modal-sharepoint-picker" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sharepoint-modal-title">
+  <div class="modal modal-md privacy-modal-card">
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <div class="modal-icon-badge">
+            <img src="/assets/sharepoint_logo.png" alt="SharePoint &amp; OneDrive" class="cloud-guide-brand-icon" />
+          </div>
+          <h3 class="modal-title" id="sharepoint-modal-title">SharePoint &amp; OneDrive</h3>
+        </div>
+        <button id="btn-close-sharepoint-picker" class="icon-btn sm" title="Close (Escape)" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-subtitle">Load and review 3D models directly from Microsoft SharePoint and OneDrive.</p>
+      <div class="sharepoint-notice-callout">
+        <b>Enterprise Cloud:</b> Paste any view or download link from SharePoint (e.g. <code>/:u:/r/...</code>) or OneDrive (e.g. <code>1drv.ms/...</code>).
+      </div>
+    </div>
+
+    <div class="modal-body modal-body-stack">
+      <div class="sharepoint-field-group">
+        <label for="input-sharepoint-url" class="sharepoint-field-label">SharePoint / OneDrive Link:</label>
+        <input type="text" id="input-sharepoint-url" placeholder="https://company.sharepoint.com/:u:/r/... or 1drv.ms/..." class="url-input" />
+      </div>
+
+      <div class="sharepoint-field-group">
+        <label for="input-sharepoint-name" class="sharepoint-field-label">Project Name (optional):</label>
+        <input type="text" id="input-sharepoint-name" placeholder="Project Name (e.g. Building.3dm)" class="url-input" />
+      </div>
+
+      <div class="sharepoint-actions-row">
+        <button class="pill-btn primary" id="btn-submit-sharepoint-load">Open Model</button>
+        <button class="pill-btn secondary" id="btn-sharepoint-guide-link" type="button">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>Sharing Guide</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="pill-btn secondary" id="btn-cancel-sharepoint-picker">Close</button>
+    </div>
+  </div>
+</div>

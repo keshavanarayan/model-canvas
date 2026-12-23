@@ -1,0 +1,188 @@
+/* ── Minimap Frosted Glass Card ── */
+.minimap-card {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 172px;
+    height: 198px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md, 12px);
+    backdrop-filter: var(--blur-lg, blur(12px));
+    -webkit-backdrop-filter: var(--blur-lg, blur(12px));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    z-index: var(--z-toolbar, 200);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    pointer-events: auto;
+    user-select: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.minimap-card.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px) scale(0.96);
+}
+
+/* ── Card Header ── */
+.minimap-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: var(--hover);
+    border-bottom: 1px solid var(--border);
+    gap: 6px;
+}
+
+.minimap-title-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    color: var(--fg);
+    letter-spacing: 0.02em;
+}
+
+.minimap-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #18181b;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+}
+
+.minimap-title-text {
+    color: var(--fg);
+}
+
+.minimap-north-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #18181b;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.08);
+}
+
+/* ── 3D Canvas Viewport ── */
+.minimap-viewport {
+    position: relative;
+    width: 100%;
+    height: 136px;
+    background: #f4f4f5;
+    overflow: hidden;
+}
+
+.minimap-viewport canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ── Player Orientation Indicator ── */
+.minimap-player-marker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%) rotate(var(--player-heading, 0deg));
+    pointer-events: none;
+    z-index: 10;
+    transform-origin: center center;
+    transition: transform 0.04s linear;
+}
+
+.minimap-cone-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ── Card Footer ── */
+.minimap-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    font-family: var(--font-sans);
+    color: var(--muted);
+}
+
+.minimap-elevation {
+    font-weight: 600;
+    color: var(--fg);
+    font-size: 10px;
+}
+
+.minimap-zoom-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.minimap-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--hover);
+    color: var(--fg);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.minimap-icon-btn:hover {
+    background: rgba(0, 0, 0, 0.08);
+    color: #18181b;
+}
+
+.minimap-zoom-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    min-width: 22px;
+    text-align: center;
+}
+
+/* ── Responsive Adaptations ── */
+@media (max-width: 768px) {
+    .minimap-card {
+        bottom: 84px;
+        right: 14px;
+        width: 148px;
+        height: 172px;
+    }
+
+    .minimap-viewport {
+        height: 114px;
+    }
+}
+
+@media (max-height: 600px) {
+    .minimap-card {
+        bottom: 12px;
+        right: 12px;
+        width: 136px;
+        height: 156px;
+    }
+
+    .minimap-viewport {
+        height: 100px;
+    }
+}

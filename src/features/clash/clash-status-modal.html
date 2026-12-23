@@ -1,0 +1,21 @@
+<div id="clash-status-modal" class="clash-status-modal hidden" role="status" aria-live="polite">
+  <div class="clash-status-card">
+    <div id="clash-status-icon-wrap" class="clash-status-icon-wrap is-processing">
+      <svg id="clash-status-spinner" class="clash-status-spinner" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <circle class="clash-spinner-track" cx="12" cy="12" r="9" fill="none" stroke-width="2.5" />
+        <circle class="clash-spinner-head" cx="12" cy="12" r="9" fill="none" stroke-width="2.5" stroke-dasharray="38" stroke-dashoffset="12" stroke-linecap="round" />
+      </svg>
+      <span id="clash-status-zero-badge" class="clash-status-zero-badge hidden">0</span>
+    </div>
+    <div class="clash-status-body">
+      <div id="clash-status-title" class="clash-status-title">Clash Detection Processing...</div>
+      <div id="clash-status-subtext" class="clash-status-subtext">Evaluating geometric collisions between layers</div>
+    </div>
+    <button id="btn-close-clash-status" class="icon-btn sm clash-status-close" title="Dismiss" aria-label="Dismiss">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
+</div>

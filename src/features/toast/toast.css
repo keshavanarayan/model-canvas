@@ -1,0 +1,133 @@
+/**
+ * Toast Notifications Style
+ */
+.toast-container {
+  position: fixed;
+  bottom: calc(var(--toolbar-bottom, 24px) + var(--btn-h, 36px) + 20px);
+  right: 24px;
+  z-index: var(--z-toast, 5000);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  min-width: 240px;
+  max-width: 420px;
+  background: var(--card);
+  backdrop-filter: var(--blur-lg);
+  -webkit-backdrop-filter: var(--blur-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md, 12px);
+  box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.08));
+  color: var(--fg);
+  pointer-events: auto;
+  animation: toastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.3s ease;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast.out {
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+}
+
+.toast.success {
+  border-left: 4px solid var(--success);
+  color: var(--success-fg);
+}
+
+.toast.error {
+  border-left: 4px solid var(--danger);
+  color: var(--danger-fg);
+}
+
+.toast.warning {
+  border-left: 4px solid var(--warning);
+  color: var(--warning-fg);
+}
+
+.toast.info {
+  border-left: 4px solid var(--muted, #71717a);
+  color: var(--fg);
+}
+
+.toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toast-icon-svg {
+  display: none;
+}
+
+.toast.success .toast-icon {
+  color: var(--success);
+}
+
+.toast.success .toast-icon-success {
+  display: block;
+}
+
+.toast.error .toast-icon {
+  color: var(--danger);
+}
+
+.toast.error .toast-icon-error {
+  display: block;
+}
+
+.toast.warning .toast-icon {
+  color: var(--warning);
+}
+
+.toast.warning .toast-icon-warning {
+  display: block;
+}
+
+.toast.info .toast-icon {
+  color: var(--muted, #71717a);
+}
+
+.toast.info .toast-icon-info {
+  display: block;
+}
+
+.toast-message {
+  font-size: var(--fs-base, 0.875rem);
+  font-weight: var(--fw-medium, 500);
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .toast-container {
+    bottom: calc(var(--toolbar-bottom, 10px) + 94px);
+    right: 12px;
+    left: 12px;
+    align-items: center;
+  }
+
+  .toast {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+

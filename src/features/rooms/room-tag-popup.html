@@ -1,0 +1,28 @@
+<!-- Room Tag Placement Popup -->
+<div id="room-tag-popup" class="room-tag-popup hidden" role="dialog" aria-label="Add Room Tag">
+  <div class="room-tag-popup-header">
+    <span id="room-tag-popup-title">New Room Tag</span>
+    <button id="btn-room-popup-close" type="button" class="room-tag-popup-close" aria-label="Close">×</button>
+  </div>
+  <div class="room-tag-popup-body">
+    <label class="room-tag-field-label" for="input-room-name">Room Name</label>
+    <input id="input-room-name" type="text" class="room-tag-input" placeholder="e.g. Kitchen, Living room" maxlength="60" autocomplete="off" />
+
+    <label class="room-tag-field-label" for="input-room-area">Area (optional)</label>
+    <input id="input-room-area" type="text" class="room-tag-input" placeholder="e.g. 18.0 m²" maxlength="32" autocomplete="off" />
+
+    <div class="room-tag-field-label">Tag Color</div>
+    <div id="room-color-swatches" class="room-color-swatches">
+      <button type="button" class="room-color-swatch is-selected" data-color="emerald" aria-label="Emerald"></button>
+      <button type="button" class="room-color-swatch" data-color="orange" aria-label="Orange"></button>
+      <button type="button" class="room-color-swatch" data-color="amber" aria-label="Amber"></button>
+      <button type="button" class="room-color-swatch" data-color="purple" aria-label="Purple"></button>
+      <button type="button" class="room-color-swatch" data-color="rose" aria-label="Rose"></button>
+      <button type="button" class="room-color-swatch" data-color="teal" aria-label="Teal"></button>
+    </div>
+  </div>
+  <div class="room-tag-popup-actions">
+    <button id="btn-room-popup-cancel" type="button" class="pill-btn secondary">Cancel</button>
+    <button id="btn-room-popup-save" type="button" class="pill-btn primary">Save</button>
+  </div>
+</div>

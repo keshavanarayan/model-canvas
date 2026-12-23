@@ -1,0 +1,295 @@
+/* Prevue CAD Plugins & Extensions Modal Stylesheet */
+
+.plugins-modal {
+  max-width: 680px;
+  width: 92vw;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg, 16px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.plugins-header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.plugins-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-sm, 8px);
+  background: var(--hover);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  flex-shrink: 0;
+}
+
+.plugins-title-group .modal-title {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.plugins-title-group .modal-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--muted);
+  margin: 3px 0 0 0;
+  line-height: 1.4;
+}
+
+.plugins-modal-body {
+  padding: 16px 20px;
+  max-height: calc(85vh - 140px);
+  overflow-y: auto;
+}
+
+.plugins-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.plugin-card {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md, 12px);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.plugin-card:hover {
+  border-color: rgba(0, 0, 0, 0.18);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.plugin-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.plugin-brand-avatar {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: var(--r-sm, 10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  background: white;
+  overflow: hidden;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.plugin-brand-avatar.rhino {
+  background: #000000;
+  border-color: rgba(0, 0, 0, 0.25);
+  padding: 0;
+}
+
+.plugin-brand-avatar.rhino .plugin-brand-logo {
+  object-fit: cover;
+  border-radius: var(--r-sm, 10px);
+}
+
+.plugin-brand-avatar.sketchup {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
+  padding: 4px;
+}
+
+.plugin-brand-avatar.revit {
+  background: #ffffff;
+  border-color: rgba(6, 150, 215, 0.2);
+  padding: 6px;
+}
+
+.plugin-brand-avatar.navisworks {
+  background: #ffffff;
+  border-color: var(--border);
+  padding: 6px;
+  color: var(--fg);
+}
+
+.plugin-brand-avatar.chrome {
+  background: #ffffff;
+  border-color: var(--border);
+  padding: 6px;
+}
+
+.plugin-brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.plugin-header-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.plugin-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.plugin-app-tag {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--hover);
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+
+.plugin-app-tag.rhino {
+  background: var(--hover);
+  color: var(--fg);
+  border-color: var(--border);
+}
+
+.plugin-app-tag.sketchup {
+  background: rgba(220, 38, 38, 0.08);
+  color: #b91c1c;
+  border-color: rgba(220, 38, 38, 0.2);
+}
+
+.plugin-app-tag.revit {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.plugin-app-tag.navisworks {
+  background: var(--hover);
+  color: var(--fg);
+  border-color: var(--border);
+}
+
+.plugin-app-tag.chrome {
+  background: rgba(100, 116, 139, 0.12);
+  color: #334155;
+  border-color: rgba(100, 116, 139, 0.2);
+}
+
+.plugin-version-tag {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.plugin-card-title {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 0 0 4px 0;
+}
+
+.plugin-card-desc {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0 0 12px 0;
+  min-height: 35px;
+}
+
+.plugin-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.plugin-dl-btn {
+  text-decoration: none;
+  font-size: 12px;
+  padding: 0 12px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--btn-r, 9999px);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.plugin-card-guide {
+  border-top: 1px dashed var(--border);
+  padding-top: 8px;
+}
+
+.guide-step {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+  display: block;
+}
+
+.guide-step b {
+  color: var(--fg);
+}
+
+.plugins-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.plugins-footer-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+}
+
+.plugins-footer-info svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+  .plugins-grid {
+    grid-template-columns: 1fr;
+  }
+  .plugins-modal-footer {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+  }
+}

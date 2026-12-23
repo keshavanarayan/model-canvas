@@ -1,0 +1,576 @@
+/**
+ * Clash Detection UI Styles
+ * Dedicated styling for clash inspector cards, badges, and list items.
+ */
+
+.clash-card-content {
+    display: flex;
+    flex-direction: column;
+    max-height: 56vh;
+}
+
+.clash-empty-notice {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 8px 4px;
+    text-align: center;
+}
+
+.clash-item-title {
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--danger, #ef4444);
+}
+
+.clash-item-sub {
+    font-size: 11px;
+    color: var(--fg);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.clash-header-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.clash-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--danger, #ef4444);
+    display: inline-block;
+}
+
+.clash-badge {
+    font-size: 10px;
+    font-weight: 700;
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--danger, #ef4444);
+    padding: 1px 6px;
+    border-radius: 10px;
+}
+
+.clash-header-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Controls toolbar under header */
+.clash-controls-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--hover);
+    border-bottom: 1px solid var(--border);
+}
+
+.clash-controls-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+}
+
+.clash-scope-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.clash-filter-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+}
+
+.clash-filter-select {
+    flex: 1;
+    min-width: 0;
+    height: 26px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm, 6px);
+    font-size: 11px;
+    color: var(--fg);
+    padding: 0 6px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+
+.clash-filter-select:focus {
+    border-color: var(--fg);
+}
+
+.clash-layer-matrix-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.clash-matrix-col {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.clash-matrix-cross {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.clash-scroll-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.clash-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Redesigned Clash Item Card (Frosted Glass with Subtle Borders) */
+.clash-item-card {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm, 8px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    cursor: pointer;
+    gap: 5px;
+    box-sizing: border-box;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.clash-item-card:hover {
+    background: var(--hover);
+    border-color: rgba(0, 0, 0, 0.14);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.clash-item-card.is-active {
+    border-color: var(--danger, #ef4444);
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.clash-native-ids-line {
+    font-size: 10px;
+    font-family: monospace;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+#btn-clash-filters-toggle.active {
+    background: var(--fg);
+    color: var(--bg);
+}
+
+.clash-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.clash-item-title-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.clash-item-title {
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--danger, #ef4444);
+    font-family: var(--font-heading, inherit);
+}
+
+.clash-distance-tag {
+    font-size: 10px;
+    font-family: monospace;
+    color: var(--muted);
+    background: var(--hover);
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+}
+
+.clash-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.clash-row-actions .icon-btn {
+    padding: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    opacity: 0.8;
+    color: var(--muted);
+}
+
+.clash-row-actions .icon-btn:hover {
+    opacity: 1;
+    color: var(--fg);
+    background: var(--hover);
+}
+
+.clash-item-sub {
+    font-size: 11px;
+    color: var(--fg);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.clash-layer-tag {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.clash-layer-sep {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.clash-native-ids {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+    width: 100%;
+}
+
+.clash-id-badge {
+    font-size: 9px;
+    font-family: monospace;
+    background: var(--hover);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--muted);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.clash-convert-all-btn,
+.clash-unisolate-btn,
+.clash-ghost-btn {
+    height: 26px !important;
+    padding: 0 10px !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+    border-radius: var(--r-sm, 6px) !important;
+}
+
+.clash-ghost-btn.active {
+    background: rgba(16, 185, 129, 0.12) !important;
+    color: var(--success, #10b981) !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+.clash-converted-tag {
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--success, #10b981);
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    padding: 1px 6px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    line-height: 1.4;
+}
+
+/* Clash Layer Selection Modal */
+.clash-select-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.clash-select-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--fg);
+}
+
+.clash-layer-select {
+    width: 100%;
+    height: var(--btn-h, 36px);
+    background: var(--hover);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm, 8px);
+    padding: 0 12px;
+    font-size: 13px;
+    color: var(--fg);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+
+.clash-layer-select:focus {
+    border-color: var(--fg);
+}
+
+.clash-modal-warning {
+    font-size: 11px;
+    color: #ef4444;
+    padding: 4px 0;
+}
+
+/* Clash Tolerance Slider Styles */
+.clash-tolerance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.clash-tolerance-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.clash-tolerance-badge {
+    font-size: 11px;
+    font-weight: 600;
+    font-family: monospace;
+    background: var(--hover);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: var(--r-sm, 6px);
+    color: var(--fg);
+    min-width: 48px;
+    text-align: center;
+}
+
+.clash-slider-input {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: var(--hover);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+}
+
+.clash-slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--fg);
+    border: 2px solid var(--card);
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.clash-slider-input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--fg);
+    border: 2px solid var(--card);
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.clash-helper-text {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+.clash-sidebar-tolerance-box {
+    margin: 8px 12px;
+    padding: 8px 10px;
+    background: var(--hover);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm, 8px);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.btn-comment-row:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* ── Non-Intrusive Clash Status Modal ── */
+.clash-status-modal {
+  position: fixed;
+  top: calc(var(--header-h, 60px) + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-modal, 1000);
+  pointer-events: none;
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clash-status-modal.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(-12px);
+}
+
+.clash-status-card {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  min-width: 310px;
+  max-width: 460px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md, 12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.06);
+  font-family: var(--font-sans);
+}
+
+.clash-status-icon-wrap {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--r-full, 9999px);
+  background: var(--hover);
+}
+
+.clash-status-icon-wrap.is-processing {
+  background: rgba(0, 0, 0, 0.08);
+  color: #18181b;
+}
+
+.clash-status-icon-wrap.is-zero {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.clash-status-icon-wrap.is-clash {
+  background: rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+}
+
+.clash-status-spinner {
+  animation: clash-spin 1s linear infinite;
+}
+
+.clash-spinner-track {
+  stroke: rgba(0, 0, 0, 0.12);
+}
+
+.clash-spinner-head {
+  stroke: #18181b;
+}
+
+@keyframes clash-spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.clash-status-zero-badge {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  color: #10b981;
+}
+
+.clash-status-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.clash-status-title {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clash-status-subtext {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clash-status-close {
+  flex-shrink: 0;
+  color: var(--muted);
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clash-status-close:hover {
+  color: var(--fg);
+}
+

@@ -1,0 +1,42 @@
+<div id="minimap-card" class="minimap-card hidden" role="region" aria-label="Walk Navigation Minimap">
+  <div class="minimap-header">
+    <div class="minimap-title-badge">
+      <span class="minimap-dot"></span>
+      <span class="minimap-title-text">Walk Radar</span>
+    </div>
+    <div class="minimap-north-badge" title="Project North (+Y)">
+      <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 17 12 12 9.5 7 12" fill="currentColor"></polygon>
+      </svg>
+      <span>N</span>
+    </div>
+  </div>
+
+  <div id="minimap-viewport" class="minimap-viewport">
+    <div id="minimap-player-marker" class="minimap-player-marker" aria-hidden="true">
+      <svg class="minimap-cone-svg" viewBox="0 0 44 44" width="44" height="44">
+        <path d="M 22 22 L 9 5 A 20 20 0 0 1 35 5 Z" fill="rgba(0, 0, 0, 0.14)" stroke="#18181b" stroke-width="1.2" stroke-linecap="round"></path>
+        <circle cx="22" cy="22" r="4" fill="#18181b" stroke="#ffffff" stroke-width="1.5"></circle>
+        <line x1="22" y1="22" x2="22" y2="8" stroke="#18181b" stroke-width="1.8" stroke-linecap="round"></line>
+      </svg>
+    </div>
+  </div>
+
+  <div class="minimap-footer">
+    <div id="minimap-elevation" class="minimap-elevation" title="Current walk elevation">Z: 0.0m</div>
+    <div class="minimap-zoom-group">
+      <button id="btn-minimap-zoom-in" class="minimap-icon-btn" title="Zoom in" aria-label="Zoom In">
+        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+      <span id="minimap-zoom-label" class="minimap-zoom-label">25m</span>
+      <button id="btn-minimap-zoom-out" class="minimap-icon-btn" title="Zoom out" aria-label="Zoom Out">
+        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

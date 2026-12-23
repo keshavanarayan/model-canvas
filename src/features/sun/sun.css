@@ -1,0 +1,214 @@
+/* Sun & Shadows Left-Side Floating Panel (Non-Modal) */
+.sun-panel-dock {
+    position: fixed;
+    top: calc(var(--sb-top, 76px) + var(--safe-top, 0px));
+    left: calc(20px + var(--safe-left, 0px));
+    bottom: calc(var(--viewcube-size, 120px) + 16px + var(--safe-bottom, 0px));
+    width: min(336px, calc(100vw - 40px));
+    z-index: 320;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    pointer-events: none;
+}
+
+.sun-controls-modal-card {
+    width: 100%;
+    max-width: 336px;
+    max-height: 100%;
+    padding: 16px 18px;
+    background: var(--card);
+    backdrop-filter: var(--blur-lg);
+    -webkit-backdrop-filter: var(--blur-lg);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg, 18px);
+    box-shadow: var(--shadow-md);
+    pointer-events: auto;
+    overflow: hidden;
+    animation: sunPanelSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sunPanelSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.sun-controls-modal-card .modal-header {
+    margin-bottom: 12px;
+}
+
+.sun-controls-modal-card .modal-subtitle {
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.sun-controls-modal-card .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.sun-controls-modal-card .modal-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+}
+
+.sun-icon-badge {
+    background: var(--hover);
+    color: var(--fg);
+}
+
+.sun-preset-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+    overflow-x: auto;
+}
+
+.sun-preset-btn {
+    flex: 1;
+    font-size: 12px;
+    padding: 0 8px;
+    height: 36px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.sun-preset-btn.active {
+    background: var(--active-bg);
+    color: var(--active-fg);
+    border-color: var(--active-bg);
+}
+
+.sun-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    background: var(--hover);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md, 10px);
+}
+
+.sun-control-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sun-label {
+    font-size: 12px;
+    font-weight: 550;
+    color: var(--fg);
+}
+
+.sun-value-badge {
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-mono, monospace);
+    color: var(--fg);
+    background: var(--hover);
+    padding: 2px 8px;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+}
+
+.sun-range-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    outline: none;
+    margin: 4px 0;
+    cursor: pointer;
+}
+
+.sun-range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--active-bg);
+    border: 2px solid var(--active-fg);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.sun-range-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+
+.sun-range-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--active-bg);
+    border: 2px solid var(--active-fg);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+.sun-slider-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.sun-style-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.sun-style-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: var(--btn-h, 36px);
+    font-size: 12px;
+}
+
+@media (max-width: 1024px) {
+    .sun-panel-dock {
+        top: calc(68px + var(--safe-top, 0px));
+        left: calc(12px + var(--safe-left, 0px));
+        bottom: calc(186px + var(--safe-bottom, 0px));
+        width: min(320px, calc(100vw - 24px));
+    }
+}
+
+@media (max-width: 767px) {
+    .sun-panel-dock {
+        top: calc(60px + var(--safe-top, 0px));
+        left: calc(8px + var(--safe-left, 0px));
+        bottom: calc(124px + var(--safe-bottom, 0px));
+        width: min(320px, calc(100vw - 16px));
+    }
+
+    .sun-controls-modal-card {
+        padding: 14px;
+    }
+}
+
+@media (max-height: 500px) {
+    .sun-panel-dock {
+        top: calc(56px + var(--safe-top, 0px));
+        bottom: calc(12px + var(--safe-bottom, 0px));
+        left: calc(8px + var(--safe-left, 0px));
+        width: min(300px, calc(100vw - 16px));
+    }
+}

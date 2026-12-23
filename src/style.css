@@ -1,0 +1,8 @@
+/* Main entry point for styles */
+@import './styles/variables.css';
+@import './styles/layout.css';
+@import './styles/global.css';
+@import './styles/ui-kit.css';
+/* Auth styles are now handled via CSS Modules in src/features/auth */
+/* Auth and Project styles are now handled via CSS Modules in their respective feature folders */
+/* Feature-specific styles are now organized under domains */

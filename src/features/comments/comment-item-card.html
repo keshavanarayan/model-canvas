@@ -1,0 +1,107 @@
+<!-- Comment Item Template -->
+<div class="comment-cell comment-cell-select">
+  <input type="checkbox" class="comment-row-checkbox" aria-label="Select issue" />
+</div>
+
+<div class="comment-cell comment-cell-status">
+  <button class="comment-resolve-btn" title="Toggle Resolution" type="button">Resolve</button>
+</div>
+
+<div class="comment-cell comment-cell-content">
+  <div class="comment-view-mode">
+    <div class="comment-item-title-row">
+      <div class="comment-status-indicator"></div>
+      <span class="comment-item-title" title="Click to open discussion thread"></span>
+      <button class="icon-btn xs comment-inline-edit-btn fullscreen-only" title="Edit issue title & description" type="button">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+        </svg>
+      </button>
+      <span class="comment-priority-badge minimized-only"></span>
+      <span class="comment-item-source fullscreen-only"></span>
+    </div>
+    <div class="comment-item-desc" title="Click to open discussion thread"></div>
+    <div class="comment-clash-box hidden">
+      <div class="comment-clash-header">
+        <span class="comment-clash-layers"></span>
+        <button class="pill-btn secondary sm comment-clash-isolate-btn" title="Isolate colliding elements in 3D viewer" type="button">
+          <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="8"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+          </svg>
+          <span>Isolate</span>
+        </button>
+      </div>
+      <div class="comment-clash-ids"></div>
+    </div>
+  </div>
+  <div class="comment-edit-mode hidden">
+    <div class="comment-edit-fields">
+      <input type="text" class="comment-edit-title-input" placeholder="Issue title..." />
+      <textarea class="comment-edit-desc-input" rows="2" placeholder="Issue description..."></textarea>
+    </div>
+    <div class="comment-edit-btn-row">
+      <button type="button" class="pill-btn primary xs comment-edit-save-btn">Save</button>
+      <button type="button" class="pill-btn secondary xs comment-edit-cancel-btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="comment-cell comment-cell-priority fullscreen-only">
+  <span class="comment-priority-badge"></span>
+</div>
+
+<div class="comment-cell comment-cell-markup">
+  <div class="comment-viewport-slot"></div>
+</div>
+
+<div class="comment-cell comment-cell-author">
+  <span class="comment-item-author"></span>
+  <span class="comment-item-date minimized-only"></span>
+</div>
+
+<div class="comment-cell comment-cell-assignee fullscreen-only">
+  <div class="comment-select-wrap">
+    <select class="comment-assignee-select" title="Assign team member">
+      <option value="">Unassigned</option>
+    </select>
+    <svg class="select-chevron" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </div>
+</div>
+
+<div class="comment-cell comment-cell-date fullscreen-only">
+  <span class="comment-item-date"></span>
+</div>
+
+<div class="comment-cell comment-cell-actions">
+  <div class="comment-actions">
+    <button class="comment-chat-action-btn" title="Open discussion chat" type="button" aria-label="Open discussion chat">
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span class="chat-btn-label">Chat</span>
+      <span class="chat-reply-count-badge hidden">0</span>
+    </button>
+    <button class="comment-item-edit fullscreen-only" title="Edit issue title & description" type="button">
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+      </svg>
+    </button>
+    <button class="comment-item-delete" title="Delete comment" type="button">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="3 6 5 6 21 6"></polyline>
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+      </svg>
+    </button>
+    <div class="comment-confirm-actions hidden">
+      <button class="comment-btn-confirm" title="Confirm Delete" type="button">Delete?</button>
+      <button class="comment-btn-cancel" title="Cancel" type="button">
+        <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+  </div>
+</div>

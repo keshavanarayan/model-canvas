@@ -1,0 +1,421 @@
+<div class="tool-group">
+  <button class="tool-btn" id="btn-home" title="Go Home (Alt+H)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <polyline points="9 22 9 12 15 12 15 22" />
+    </svg>
+    <span>Home</span>
+  </button>
+  <div class="tool-divider"></div>
+  <div class="style-dropup-wrap" id="style-dropup-wrap">
+    <button class="tool-btn has-dropup" id="btn-view-style" title="Display Modes (Click for menu, D to cycle)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 1 0 18c3.3 0 6-4 6-9s-2.7-9-6-9z" fill="currentColor" opacity="0.32" stroke="none" />
+        <path d="M3.5 13.5c2.5 2 5.5 3 8.5 3s6-1 8.5-3" stroke-width="1.2" opacity="0.5" />
+        <circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none" />
+      </svg>
+      <span id="label-view-style">Style</span>
+      <svg class="dropup-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+    <div class="style-dropup-menu hidden" id="style-dropup-menu">
+      <div class="style-dropup-header">Display Modes</div>
+      <button class="style-dropup-item" data-mode="Textured">Textured</button>
+      <button class="style-dropup-item" data-mode="Colors Only">Colors Only</button>
+      <button class="style-dropup-item" data-mode="Arctic">Arctic</button>
+      <button class="style-dropup-item" data-mode="X-Ray">X-Ray</button>
+      <div class="style-dropup-divider"></div>
+      <button class="style-dropup-toggle" id="btn-toggle-lines">
+        <span class="style-dropup-toggle-label">
+          <svg class="style-dropup-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          Lines
+        </span>
+        <span class="toggle-switch-pill" id="lines-switch-indicator">Off</span>
+      </button>
+      <button class="style-dropup-toggle" id="btn-toggle-shadows">
+        <span class="style-dropup-toggle-label">
+          <svg class="style-dropup-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+          Shadows
+        </span>
+        <span class="toggle-switch-pill" id="shadows-switch-indicator">Off</span>
+      </button>
+      <button class="style-dropup-toggle" id="btn-toggle-ao">
+        <span class="style-dropup-toggle-label">
+          <svg class="style-dropup-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3a9 9 0 0 0 0 18v-18z" fill="currentColor" opacity="0.3" />
+          </svg>
+          Ambient Occlusion
+        </span>
+        <span class="toggle-switch-pill active" id="ao-switch-indicator">On</span>
+      </button>
+      <button class="style-dropup-toggle" id="btn-toggle-sky">
+        <span class="style-dropup-toggle-label">
+          <svg class="style-dropup-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+          </svg>
+          Sky
+        </span>
+        <span class="toggle-switch-pill" id="sky-switch-indicator">Off</span>
+      </button>
+      <button class="style-dropup-toggle" id="btn-toggle-ground">
+        <span class="style-dropup-toggle-label">
+          <svg class="style-dropup-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="14" width="18" height="7" rx="1" />
+            <line x1="2" y1="14" x2="22" y2="14" />
+          </svg>
+          Ground
+        </span>
+        <span class="toggle-switch-pill" id="ground-switch-indicator">Off</span>
+      </button>
+      <button class="style-dropup-item" id="btn-open-sun-controls" title="Adjust sun position, solar angle, and shadow sharpness">
+        <svg class="style-dropup-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <span>Sun Settings…</span>
+      </button>
+
+      <!-- Separate Opacity Sliders Flyout Element to the Right of Toggles -->
+      <div class="style-sliders-flyout" id="style-sliders-flyout">
+        <div class="style-flyout-header">Opacity</div>
+        <div class="style-flyout-row is-disabled" id="flyout-row-lines">
+          <span class="style-flyout-label">Lines</span>
+          <input type="range" class="style-flyout-slider" id="slider-lines-opacity" min="0" max="100" value="100" />
+          <span class="style-flyout-val" id="val-lines-opacity">100%</span>
+        </div>
+        <div class="style-flyout-row is-disabled" id="flyout-row-shadows">
+          <span class="style-flyout-label">Shadows</span>
+          <input type="range" class="style-flyout-slider" id="slider-shadows-opacity" min="0" max="100" value="100" />
+          <span class="style-flyout-val" id="val-shadows-opacity">100%</span>
+        </div>
+        <div class="style-flyout-row" id="flyout-row-ao">
+          <span class="style-flyout-label">AO</span>
+          <input type="range" class="style-flyout-slider" id="slider-ao-intensity" min="0" max="100" value="60" />
+          <span class="style-flyout-val" id="val-ao-intensity">60%</span>
+        </div>
+        <div class="style-flyout-row is-disabled" id="flyout-row-sky">
+          <span class="style-flyout-label">Sky</span>
+          <input type="range" class="style-flyout-slider" id="slider-sky-opacity" min="0" max="100" value="100" />
+          <span class="style-flyout-val" id="val-sky-opacity">100%</span>
+        </div>
+        <div class="style-flyout-row is-disabled" id="flyout-row-ground">
+          <span class="style-flyout-label">Ground</span>
+          <input type="range" class="style-flyout-slider" id="slider-ground-opacity" min="0" max="100" value="100" />
+          <span class="style-flyout-val" id="val-ground-opacity">100%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="camera-dropup-wrap" id="camera-dropup-wrap">
+    <button class="tool-btn has-dropup" id="btn-camera-projection" title="Camera Mode (Click for menu, P to cycle)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+        <line x1="12" y1="22.08" x2="12" y2="12" />
+      </svg>
+      <span id="label-projection">Persp</span>
+      <svg class="dropup-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+    <div class="camera-dropup-menu hidden" id="camera-dropup-menu">
+      <div class="camera-dropup-header">Camera Mode</div>
+      <button class="camera-dropup-item active" data-mode="Persp">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+          <line x1="12" y1="22.08" x2="12" y2="12" />
+        </svg>
+        <span>Perspective</span>
+      </button>
+      <button class="camera-dropup-item" data-mode="Ortho">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <path d="M3 9h18M9 21V9" />
+        </svg>
+        <span>Parallel</span>
+      </button>
+      <button class="camera-dropup-item" data-mode="FPS">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="5" r="2" />
+          <path d="M12 7v7M9 22l3-8 3 8M7 11l5 2 5-2" />
+        </svg>
+        <span>First-Person Walk</span>
+      </button>
+      <div id="camera-views-section" class="hidden">
+        <div class="style-dropup-divider"></div>
+        <div class="camera-dropup-header">Model Views</div>
+        <div id="camera-views-list" class="camera-views-list"></div>
+      </div>
+    </div>
+  </div>
+  <div class="viewports-dropup-wrap" id="viewports-dropup-wrap">
+    <button class="tool-btn has-dropup" id="btn-viewport-layout" title="Viewport Layout (Single / 2 / 4 Viewports)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M12 3v18M3 12h18" />
+      </svg>
+      <span id="label-viewport-layout">1 View</span>
+      <svg class="dropup-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+    <div class="viewports-dropup-menu hidden" id="viewports-dropup-menu">
+      <div class="viewports-dropup-header">Viewport Layout</div>
+      <button class="viewports-dropup-item active" data-layout="1">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+        </svg>
+        <span>Single Viewport</span>
+      </button>
+      <button class="viewports-dropup-item" data-layout="2">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <line x1="12" y1="3" x2="12" y2="21" />
+        </svg>
+        <span>2 Viewports (Split)</span>
+      </button>
+      <button class="viewports-dropup-item" data-layout="4">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <line x1="12" y1="3" x2="12" y2="21" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+        </svg>
+        <span>4 Viewports (Quad)</span>
+      </button>
+    </div>
+  </div>
+  <button class="tool-btn" id="btn-zoom-extents" title="Zoom Extents (Z)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M15 3h6v6" />
+      <path d="M9 21H3v-6" />
+      <path d="M21 3l-7 7" />
+      <path d="M3 21l7-7" />
+    </svg>
+    <span>Zoom</span>
+  </button>
+  <div class="tool-divider"></div>
+  <button class="tool-btn" id="btn-highlight" title="Highlight (H)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z" />
+      <path d="M13 13l6 6" />
+    </svg>
+    <span>Highlight</span>
+  </button>
+  <div class="tool-divider"></div>
+  <button class="tool-btn" id="btn-clipper" title="Section Box (C)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="2.5 11.5, 12 7, 21.5 11.5, 12 16" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" />
+      <path d="M2.5 11.5 V6.5 L12 2 L21.5 6.5 V11.5" stroke-width="1.4" stroke-dasharray="2 2" />
+      <line x1="12" y1="2" x2="12" y2="7" stroke-width="1.4" stroke-dasharray="2 2" />
+      <path d="M2.5 11.5 V17 L12 21.5 L21.5 17 V11.5" stroke-width="1.8" />
+      <line x1="12" y1="16" x2="12" y2="21.5" stroke-width="1.8" />
+    </svg>
+    <span>Section</span>
+  </button>
+  <button class="tool-btn hidden" id="btn-clipper-toggle" title="Toggle Section Clipping On/Off">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+    </svg>
+    <span id="label-clipper-toggle">Cut: ON</span>
+  </button>
+  <button class="clear-all-btn hidden" id="btn-clipper-clear" title="Remove Section Box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 6h18"></path>
+      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+      <line x1="10" y1="11" x2="10" y2="17"></line>
+      <line x1="14" y1="11" x2="14" y2="17"></line>
+    </svg>
+  </button>
+  <div class="tool-divider tool-row-break"></div>
+  <div class="export-dropup-wrap" id="export-dropup-wrap">
+    <button class="tool-btn has-dropup" id="btn-export-combined" title="Download Combined IFC &amp; 2D Section (DXF)">
+      <svg class="ifc-icon-svg" viewBox="0 0 104 103" width="16" height="16">
+        <image href="/assets/ifc_logo_bw.png" width="104" height="103" />
+      </svg>
+      <span id="label-export-combined">Combined IFC</span>
+      <svg class="dropup-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+    <div class="export-dropup-menu hidden" id="export-dropup-menu">
+      <div class="export-dropup-header">Download &amp; Export</div>
+      <button class="export-dropup-item" id="btn-dropup-export-ifc" title="Export model geometry to IFC4 (.ifc)">
+        <svg class="ifc-icon-svg export-dropup-icon" viewBox="0 0 104 103" width="14" height="14">
+          <image href="/assets/ifc_logo_bw.png" width="104" height="103" />
+        </svg>
+        <span>Download Combined IFC (.ifc)</span>
+      </button>
+      <button class="export-dropup-item" id="btn-dropup-export-dxf" title="Export 2D Section Cut lines to AutoCAD DXF (.dxf)">
+        <svg class="export-dropup-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <path d="M3 9h18M9 21V9"></path>
+        </svg>
+        <span>Export 2D Section (DXF)</span>
+      </button>
+    </div>
+  </div>
+  <div class="tool-divider"></div>
+  <div class="measure-dropup-wrap" id="measure-dropup-wrap">
+    <button class="tool-btn has-dropup" id="btn-measurement" title="Measure (Click for menu, M to toggle)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 12H2" />
+        <path d="M6 8v8" />
+        <path d="M10 10v4" />
+        <path d="M14 10v4" />
+        <path d="M18 8v8" />
+      </svg>
+      <span id="label-measurement">Measure</span>
+      <svg class="dropup-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+    <div class="measure-dropup-menu hidden" id="measure-dropup-menu">
+      <div class="measure-dropup-header">Measure Mode</div>
+      <button class="measure-dropup-item active" data-measure-mode="distance">
+        <svg class="measure-dropup-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <line x1="6" y1="8" x2="6" y2="16" />
+          <line x1="18" y1="8" x2="18" y2="16" />
+        </svg>
+        <span>Distance (Length)</span>
+      </button>
+      <button class="measure-dropup-item" data-measure-mode="angle">
+        <svg class="measure-dropup-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 21L3 21L12 5" />
+          <path d="M7 21A6 6 0 0 1 10.5 16.5" />
+        </svg>
+        <span>Angle (3-Point)</span>
+      </button>
+      <button class="measure-dropup-item" data-measure-mode="elevation">
+        <svg class="measure-dropup-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3v18" />
+          <path d="M6 9l6-6 6 6" />
+          <circle cx="12" cy="17" r="2" />
+        </svg>
+        <span>Spot Elevation</span>
+      </button>
+      <button class="measure-dropup-item" data-measure-mode="area">
+        <svg class="measure-dropup-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+        </svg>
+        <span>Area (Polygon)</span>
+      </button>
+      <button class="measure-dropup-item" data-measure-mode="volume">
+        <svg class="measure-dropup-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+          <line x1="12" y1="22.08" x2="12" y2="12" />
+        </svg>
+        <span>Volume (Extrude)</span>
+      </button>
+      <button class="measure-dropup-item" data-measure-mode="clearance" title="Minimum clearance distance between two objects">
+        <svg class="measure-dropup-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7V4h16v3" />
+          <path d="M4 17v3h16v-3" />
+          <line x1="12" y1="4" x2="12" y2="20" />
+          <polyline points="9 8 12 4 15 8" />
+          <polyline points="9 16 12 20 15 16" />
+        </svg>
+        <span>Clearance (Min Dist)</span>
+      </button>
+      <div class="style-dropup-divider"></div>
+      <button class="style-dropup-toggle" id="btn-measure-toggle-deltas">
+        <span class="style-dropup-toggle-label">
+          <svg class="style-dropup-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="4 7 4 4 20 4 20 7" />
+            <line x1="9" y1="20" x2="15" y2="20" />
+            <line x1="12" y1="4" x2="12" y2="20" />
+          </svg>
+          Show Deltas (ΔXY, ΔZ)
+        </span>
+        <span class="toggle-switch-pill" id="deltas-switch-indicator">Off</span>
+      </button>
+      <div class="style-dropup-divider"></div>
+      <button class="measure-dropup-item measure-dropup-clear" id="btn-measure-dropup-clear">
+        <svg class="measure-dropup-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18"></path>
+          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+        </svg>
+        <span>Clear Measurements</span>
+      </button>
+    </div>
+  </div>
+  <button class="tool-btn hidden" id="btn-unit-toggle"><span id="unit-label">m</span></button>
+  <button class="clear-all-btn hidden" id="btn-measurement-clear" title="Clear all measurements">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 6h18"></path>
+      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+      <line x1="10" y1="11" x2="10" y2="17"></line>
+      <line x1="14" y1="11" x2="14" y2="17"></line>
+    </svg>
+  </button>
+  <div class="tool-divider"></div>
+  <button class="tool-btn" id="btn-mode-markup" title="Free-form 3D Markup Pen">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 19l7-7 3 3-7 7-3-3z" />
+      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+      <path d="M2 2l7.586 7.586" />
+      <circle cx="11" cy="11" r="2" />
+    </svg>
+    <span>Markup</span>
+  </button>
+  <button class="tool-btn hidden" id="btn-chat" title="Issue Discussion (Disabled)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+    <span>Chat</span>
+  </button>
+  <button class="tool-btn disabled" id="btn-rvt-sheets" title="Revit 2D Sheets (Available for Revit .rvt files only)" disabled aria-disabled="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="3" width="16" height="18" rx="2" />
+      <line x1="8" y1="8" x2="16" y2="8" />
+      <line x1="8" y1="12" x2="16" y2="12" />
+      <rect x="8" y="15" width="8" height="3" />
+    </svg>
+    <span>Sheets</span>
+    <span class="rvt-sheets-wip-badge">WIP</span>
+    <span id="rvt-sheets-count" class="rvt-sheets-badge hidden">0</span>
+  </button>
+  <div class="tool-divider"></div>
+  <button class="tool-btn" id="btn-link-project" title="Link Models">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    </svg>
+    <span>Link Models</span>
+  </button>
+  <button class="tool-btn" id="btn-clash-detect" title="Clash Detection">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="9" cy="12" r="6" />
+      <circle cx="15" cy="12" r="6" />
+    </svg>
+    <span>Clash</span>
+  </button>
+  <button class="tool-btn disabled hidden" id="btn-mapbox" title="Map Context (Disabled)" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M1 6v14l7-4 8 4 7-4V2l-7 4-8-4-7 4z" />
+    </svg>
+    <span>Map</span>
+  </button>
+</div>
+<button class="tool-btn hidden" id="btn-refresh-model" title="Refresh">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M23 4v6h-6" />
+    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+  </svg>
+</button>

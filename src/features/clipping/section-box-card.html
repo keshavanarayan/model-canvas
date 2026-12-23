@@ -1,0 +1,148 @@
+<div id="section-box-card" class="section-box-card hidden" role="region" aria-label="Section Box Controls">
+  <div class="section-box-header">
+    <div class="section-box-title-group">
+      <svg class="section-box-header-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="2.5 11.5, 12 7, 21.5 11.5, 12 16" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" />
+        <path d="M2.5 11.5 V6.5 L12 2 L21.5 6.5 V11.5" stroke-width="1.4" stroke-dasharray="2 2" />
+        <line x1="12" y1="2" x2="12" y2="7" stroke-width="1.4" stroke-dasharray="2 2" />
+        <path d="M2.5 11.5 V17 L12 21.5 L21.5 17 V11.5" stroke-width="1.8" />
+        <line x1="12" y1="16" x2="12" y2="21.5" stroke-width="1.8" />
+      </svg>
+      <span class="section-box-title">Section Box</span>
+    </div>
+    <div class="section-box-header-actions">
+      <label class="section-box-toggle" title="Enable or disable section clipping">
+        <input type="checkbox" id="section-box-enabled" />
+        <span class="section-box-toggle-slider"></span>
+      </label>
+      <button id="btn-close-section-box" class="section-box-close-btn" title="Close Section Box Card" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="section-box-body">
+    <!-- Real-time Bounding Box Dimensions Grid -->
+    <div class="section-box-dims-grid">
+      <div class="section-box-dim-card">
+        <span class="section-box-dim-label">Width (X)</span>
+        <span class="section-box-dim-val" id="dim-box-width">0.00m</span>
+        <span class="section-box-dim-sub" id="val-box-x">0.00m to 0.00m</span>
+      </div>
+      <div class="section-box-dim-card">
+        <span class="section-box-dim-label">Depth (Y)</span>
+        <span class="section-box-dim-val" id="dim-box-depth">0.00m</span>
+        <span class="section-box-dim-sub" id="val-box-y">0.00m to 0.00m</span>
+      </div>
+      <div class="section-box-dim-card">
+        <span class="section-box-dim-label">Height (Z)</span>
+        <span class="section-box-dim-val" id="dim-box-height">0.00m</span>
+        <span class="section-box-dim-sub" id="val-box-z">0.00m to 0.00m</span>
+      </div>
+    </div>
+
+    <!-- 3-Axis Rotation Section -->
+    <div class="section-box-rotation-section">
+      <div class="section-box-rot-header">
+        <span class="section-box-rot-title">Rotation (3 Axes)</span>
+        <button class="section-box-mini-btn" id="btn-box-reset-rotation" title="Reset all rotations to 0°">Reset Angle</button>
+      </div>
+      <div class="section-box-rot-badges">
+        <div class="section-box-rot-badge">
+          <span class="section-box-rot-axis axis-x" title="Pitch (X Axis)">Rx</span>
+          <span class="section-box-rot-val" id="val-box-rot-x">0.0°</span>
+        </div>
+        <div class="section-box-rot-badge">
+          <span class="section-box-rot-axis axis-y" title="Roll (Y Axis)">Ry</span>
+          <span class="section-box-rot-val" id="val-box-rot-y">0.0°</span>
+        </div>
+        <div class="section-box-rot-badge">
+          <span class="section-box-rot-axis axis-z" title="Yaw / Heading (Z Axis)">Rz</span>
+          <span class="section-box-rot-val" id="val-box-rot-z">0.0°</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Per-Axis Invert Buttons -->
+    <div class="section-box-face-controls">
+      <div class="section-box-axis-row">
+        <span class="section-box-axis-tag">Axis Flips</span>
+        <div class="section-box-axis-btns">
+          <button class="section-box-pill-btn" id="btn-box-invert-x" title="Invert X clipping planes">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 16V4m0 0L3 8m4-4l4 4m6 4v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+            <span>Flip X</span>
+          </button>
+          <button class="section-box-pill-btn" id="btn-box-invert-y" title="Invert Y clipping planes">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 16V4m0 0L3 8m4-4l4 4m6 4v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+            <span>Flip Y</span>
+          </button>
+          <button class="section-box-pill-btn" id="btn-box-invert-z" title="Invert Z clipping planes">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7 16V4m0 0L3 8m4-4l4 4m6 4v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+            <span>Flip Z</span>
+          </button>
+          <button class="section-box-pill-btn active" id="btn-box-cut-offset" title="Toggle cut height: +1.4m (Standard Plan) vs Level only (0m)">
+            <span>Cut: +1.4m</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Gizmo Handle Instruction Banner -->
+    <div class="section-box-tip-banner">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <span>Drag center 3D gizmos to resize planes. Drag 3D colored rings to rotate box.</span>
+    </div>
+
+    <!-- Quick Action Buttons -->
+    <div class="section-box-actions">
+      <button class="section-box-btn secondary" id="btn-box-toggle-gizmo" title="Show or hide gizmo handles and wireframe box">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span id="label-box-toggle-gizmo">Gizmo: ON</span>
+      </button>
+      <button class="section-box-btn secondary" id="btn-box-toggle-cut" title="Toggle section clipping on or off">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+        </svg>
+        <span id="label-box-toggle-cut">Cut: ON</span>
+      </button>
+      <button class="section-box-btn secondary" id="btn-box-fit-selection" title="Fit box to selected objects">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h6v6h-6z" />
+        </svg>
+        <span>Fit</span>
+      </button>
+      <button class="section-box-btn secondary" id="btn-box-reset" title="Reset section box to model extents">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>Reset</span>
+      </button>
+      <button class="section-box-btn danger" id="btn-box-delete" title="Remove and disable section box (Delete key)">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18"></path>
+          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+        </svg>
+        <span>Delete</span>
+      </button>
+    </div>
+  </div>
+</div>

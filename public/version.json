@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-09-26T15:30:00Z",
+  "clients": {
+    "revit": {
+      "latest_version": "1.0.0",
+      "min_required_version": "1.0.0",
+      "release_notes": "pyRevit extension with IFC export, Google Drive sync, and 3D Review Comments Viewer & Camera Teleport.",
+      "download_url": "https://github.com/keshavanarayan/RhinoCloudSync/tree/main/extensions/revit"
+    },
+    "sketchup": {
+      "latest_version": "1.0.0",
+      "min_required_version": "1.0.0",
+      "release_notes": "SketchUp extension with 3D pin tools, comment sync, and camera teleportation.",
+      "download_url": "https://github.com/keshavanarayan/RhinoCloudSync/tree/main/extensions/sketchup"
+    },
+    "rhino": {
+      "latest_version": "1.0.0",
+      "min_required_version": "1.0.0",
+      "release_notes": "Rhino plugin with DPAPI encryption, 3D text dots, and interactive review pin creation.",
+      "download_url": "https://github.com/keshavanarayan/RhinoCloudSync/tree/main/extensions/rhino"
+    },
+    "chrome": {
+      "latest_version": "1.0.0",
+      "min_required_version": "1.0.0",
+      "release_notes": "Chrome extension with PrevueSync branding and direct 3D model streaming.",
+      "download_url": "https://github.com/keshavanarayan/RhinoCloudSync/tree/main/extensions/chrome"
+    }
+  }
+}

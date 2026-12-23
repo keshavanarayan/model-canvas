@@ -1,0 +1,76 @@
+<section id="sheets-workspace" class="sheets-workspace hidden" aria-label="Revit 2D Sheets">
+  <div id="sheets-topbar" class="sheets-topbar">
+    <div class="sheets-topbar-left">
+      <button id="btn-sheets-rail-toggle" type="button" class="pill-btn secondary small sheets-top-btn" title="Toggle Sheets List">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span>Sheets</span>
+      </button>
+      <span id="sheets-active-title" class="sheets-active-title">No Sheet Selected</span>
+    </div>
+
+    <div id="sheets-vp-controls" class="sheets-vp-controls hidden">
+      <span id="sheets-vp-label" class="sheets-vp-label">Viewport</span>
+      <span id="sheets-vp-scale-badge" class="sheets-scale-badge">1:100</span>
+      <button id="btn-sheet-open-3d" type="button" class="pill-btn primary small sheets-top-btn" title="Open this viewport view in 3D">
+        Open in 3D
+      </button>
+    </div>
+
+    <div class="sheets-topbar-right">
+      <button id="btn-sheet-fit" type="button" class="pill-btn secondary small sheets-top-btn" title="Fit sheet to screen (Z)">
+        Fit
+      </button>
+      <button id="btn-sheet-download-pdf" type="button" class="pill-btn secondary small sheets-top-btn" title="Export active sheet as vector PDF">
+        PDF
+      </button>
+      <button id="btn-sheet-export-all-pdf" type="button" class="pill-btn secondary small sheets-top-btn" title="Export all sheets as a multi-page PDF">
+        All PDF
+      </button>
+      <select id="sheets-dxf-units" class="sheets-units-select" title="DXF Export Units" aria-label="DXF Export Units">
+        <option value="mm">mm</option>
+        <option value="cm">cm</option>
+        <option value="m">m</option>
+        <option value="in">in</option>
+        <option value="ft">ft</option>
+      </select>
+      <button id="btn-sheet-download-dxf" type="button" class="pill-btn secondary small sheets-top-btn" title="Export active sheet as AutoCAD DXF (2D CAD)">
+        DXF
+      </button>
+      <button id="btn-sheet-close" type="button" class="pill-btn secondary small sheets-top-btn" title="Return to 3D Model View">
+        Back to 3D
+      </button>
+    </div>
+  </div>
+
+  <div class="sheets-body">
+    <aside id="sheets-list-pane" class="sheets-list-pane" aria-label="Sheet Browser">
+      <div class="sheets-list-header">
+        <span class="sheets-list-heading">Sheets</span>
+        <span id="sheets-count-label" class="sheets-count-badge">0</span>
+      </div>
+      <div class="sheets-search-box">
+        <input id="sheets-search-input" class="sheets-search-input" type="search" placeholder="Filter sheets by number or name..." aria-label="Filter sheets" />
+      </div>
+      <div id="sheets-list-items" class="sheets-list-items"></div>
+    </aside>
+
+    <div id="sheets-stage" class="sheets-stage">
+      <svg id="sheets-svg-canvas" class="sheets-svg-canvas" preserveAspectRatio="xMidYMid meet">
+        <g id="sheets-stage-root">
+          <g id="sheets-drawing-layer"></g>
+          <g id="sheets-measure-layer"></g>
+        </g>
+      </svg>
+
+      <div id="sheets-scale-pill" class="sheets-status-pill hidden"></div>
+      <div id="sheets-loading-pill" class="sheets-status-pill sheets-loading-pill hidden">
+        <span class="sheets-loading-spinner" aria-hidden="true"></span>
+        <span>Loading 2D linework...</span>
+      </div>
+    </div>
+  </div>
+</section>

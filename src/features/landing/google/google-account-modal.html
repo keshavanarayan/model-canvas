@@ -1,0 +1,80 @@
+<!-- Google Drive Sign-In Modal -->
+<div id="modal-gdrive-connect" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal modal-sm privacy-modal-card">
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <div class="modal-icon-badge">
+            <img src="/assets/gdrive_logo.png" alt="Google Drive" class="gdrive-modal-icon" />
+          </div>
+          <h3 class="modal-title">Google Drive</h3>
+        </div>
+        <button id="btn-close-gdrive-connect" class="icon-btn sm" title="Close (Escape)" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-subtitle">Browse and open 3D models directly from your Google Drive</p>
+    </div>
+
+    <div class="modal-body gdrive-connect-body">
+      <p class="gdrive-connect-title">Connect your Google account</p>
+      <p class="gdrive-connect-desc">
+        Sign in to browse and load .3dm, .skp, .ifc, and .rvt models directly from your drive.
+      </p>
+
+      <button class="pill-btn primary btn-full-width gdrive-signin-btn" id="btn-gdrive-confirm-signin">
+        <img src="/assets/gdrive_logo.png" alt="Google" class="gdrive-btn-icon" />
+        <span>Sign In with Google</span>
+      </button>
+    </div>
+
+    <div class="modal-footer gdrive-modal-footer">
+      <button class="pill-btn secondary" id="btn-cancel-gdrive-connect">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Google Drive Account Management Modal -->
+<div id="modal-gdrive-account" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal modal-sm privacy-modal-card">
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <div class="modal-icon-badge">
+            <img src="/assets/gdrive_logo.png" alt="Google Drive" class="gdrive-modal-icon" />
+          </div>
+          <h3 class="modal-title">Google Drive</h3>
+        </div>
+        <button id="btn-close-gdrive-account" class="icon-btn sm" title="Close (Escape)" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-subtitle">Manage your connected Google Drive account</p>
+    </div>
+
+    <div class="modal-body gdrive-account-body">
+      <p class="gdrive-account-title">Connected to Google Drive</p>
+      <p class="gdrive-account-desc">To choose files from a different Google account, switch accounts or disconnect.</p>
+
+      <div class="gdrive-account-actions">
+        <button class="pill-btn primary btn-full-width gdrive-action-btn" id="btn-gdrive-open-picker">
+          <span>Browse Files</span>
+        </button>
+        <button class="pill-btn secondary btn-full-width gdrive-action-btn" id="btn-gdrive-switch-account">
+          <span>Switch Google Account</span>
+        </button>
+        <button class="pill-btn secondary btn-full-width gdrive-disconnect-btn" id="btn-gdrive-disconnect">
+          <span>Sign Out / Disconnect</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="modal-footer gdrive-modal-footer">
+      <button class="pill-btn secondary" id="btn-cancel-gdrive-account">Close</button>
+    </div>
+  </div>
+</div>

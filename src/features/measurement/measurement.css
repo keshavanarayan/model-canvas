@@ -1,0 +1,337 @@
+/**
+ * Measurement Feature Styles
+ * Handles the visual representation of 3D logic markers and dynamic labels.
+ */
+
+/* 1. Snap Marker (The "Magnet" pull visual) */
+#snap-marker-css2d {
+    width: 20px;
+    height: 20px;
+    background: #f59e0b;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.6), 0 0 4px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    z-index: var(--z-modal, 1000);
+    transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+    transform: scale(0.8);
+    opacity: 0;
+}
+
+/* Active snap state — toggled via classList, not inline style (#5) */
+#snap-marker-css2d.snapped {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* 2. Measurement Data Labels */
+.tp-measurement-label {
+    padding: 3px 8px;
+    background: #ffffff;
+    color: #000000;
+    border-radius: var(--r-sm, 6px);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    pointer-events: none;
+    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    user-select: none;
+    text-shadow: none;
+}
+
+.tp-measurement-label.tp-measurement-interactive {
+    pointer-events: auto;
+    cursor: default;
+}
+
+.tp-measurement-label.tp-measurement-interactive:hover {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.25);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.tp-measurement-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: transparent;
+}
+
+.tp-measurement-main {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #000000;
+    line-height: 1.2;
+    background: transparent;
+    text-shadow: none;
+}
+
+.tp-cumulative-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 5px;
+    font-size: 9.5px;
+    font-weight: 600;
+    border-radius: 4px;
+    background: #f4f4f5;
+    color: #18181b;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    margin-left: 4px;
+    letter-spacing: -0.2px;
+    text-shadow: none;
+}
+
+.tp-measurement-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-left: 4px;
+}
+
+.tp-measure-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    background: #f4f4f5;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    color: #18181b;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    padding: 0;
+}
+
+.tp-measure-action-btn:hover {
+    background: #e4e4e7;
+    color: #000000;
+}
+
+.tp-measure-del-btn:hover,
+.tp-angle-del-btn:hover,
+.tp-elev-del-btn:hover,
+.tp-area-del-btn:hover,
+.tp-vol-del-btn:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.35);
+}
+
+/* Collapsible decluttered deltas container */
+.tp-measurement-deltas {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9.5px;
+    font-weight: 500;
+    font-family: var(--font-mono, monospace);
+    color: #18181b;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: 0;
+    transition: max-height 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease, margin-top 0.18s ease;
+}
+
+.tp-measurement-label:hover .tp-measurement-deltas,
+.tp-measurement-label.show-deltas .tp-measurement-deltas,
+.tp-measurement-deltas.is-visible {
+    max-height: 28px;
+    opacity: 1;
+    pointer-events: auto;
+    margin-top: 3px;
+}
+
+.tp-delta-item {
+    background: #f4f4f5;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 1px 5px;
+    border-radius: 4px;
+    letter-spacing: -0.2px;
+    color: #18181b;
+}
+
+/* 3. Architectural Dimension End Markers */
+.tp-measurement-marker {
+    pointer-events: none;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Style: Architectural 45-degree Oblique Tick (Classic architectural drafting mark) */
+.tp-measurement-marker.marker-tick {
+    width: 14px;
+    height: 14px;
+    position: relative;
+}
+
+.tp-measurement-marker.marker-tick::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 2px;
+    background: #ee4444;
+    border-radius: 1px;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 2px rgba(255, 255, 255, 0.9);
+}
+
+/* Style: Architectural Dot (BIM precision node) */
+.tp-measurement-marker.marker-dot {
+    width: 7px;
+    height: 7px;
+    background: #ee4444;
+    border: 1.5px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* Style: Architectural Crosshair */
+.tp-measurement-marker.marker-cross {
+    width: 12px;
+    height: 12px;
+    position: relative;
+}
+
+.tp-measurement-marker.marker-cross::before,
+.tp-measurement-marker.marker-cross::after {
+    content: '';
+    position: absolute;
+    background: #ee4444;
+    border-radius: 1px;
+    box-shadow: 0 0 2px rgba(255, 255, 255, 0.9);
+}
+
+.tp-measurement-marker.marker-cross::before {
+    width: 10px;
+    height: 2px;
+    top: 5px;
+    left: 1px;
+}
+
+.tp-measurement-marker.marker-cross::after {
+    width: 2px;
+    height: 10px;
+    top: 1px;
+    left: 5px;
+}
+
+/* 4. Angle Mode Badges */
+.tp-angle-symbol {
+    font-size: 13px;
+    font-weight: 700;
+    color: #f59e0b;
+    margin-right: 4px;
+}
+
+/* 5. Spot Elevation Badges & 3D Datum Target */
+.tp-elevation-marker {
+    pointer-events: none;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+
+.tp-elev-prefix {
+    font-size: 9px;
+    font-weight: 700;
+    color: #d97706;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-right: 3px;
+    letter-spacing: 0.3px;
+    text-shadow: none;
+}
+
+/* 6. Closed Area & Extruded Volume Badges */
+.tp-preview-close-badge {
+    color: #000000;
+    font-weight: 700;
+}
+
+.tp-area-icon,
+.tp-volume-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 4px;
+    color: #18181b;
+    flex-shrink: 0;
+}
+
+.tp-area-label,
+.tp-volume-label,
+.tp-elevation-label {
+    min-width: auto;
+}
+
+.tp-area-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 4px;
+    font-size: 9.5px;
+    font-weight: 600;
+    border-radius: 4px;
+    background: #f4f4f5;
+    color: #18181b;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    font-family: var(--font-mono, monospace);
+}
+
+/* 7. Clearance Measurement Badges */
+.tp-clearance-label .tp-meas-body {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    line-height: 1;
+}
+
+.tp-clearance-label .tp-meas-tag {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #71717a;
+}
+
+.tp-clearance-label .tp-meas-val {
+    font-weight: 700;
+    color: #18181b;
+    font-family: var(--font-mono, monospace);
+}
+
+.tp-clearance-label .tp-meas-del {
+    background: none;
+    border: none;
+    color: #a1a1aa;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+    margin-left: 2px;
+    transition: color 0.15s ease;
+}
+
+.tp-clearance-label .tp-meas-del:hover {
+    color: #ef4444;
+}

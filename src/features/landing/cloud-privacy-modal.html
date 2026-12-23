@@ -1,0 +1,78 @@
+<!-- Data handling and optional analytics preferences -->
+<div id="modal-cloud-privacy" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal modal-lg privacy-modal-card">
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <div class="modal-icon-badge">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h3 class="modal-title">Data &amp; Privacy Summary</h3>
+        </div>
+        <button id="btn-close-cloud-privacy" class="icon-btn sm" title="Close (Escape)" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-subtitle">How Prevue handles project data and optional analytics</p>
+    </div>
+
+    <div class="modal-body privacy-points-list">
+      <div class="privacy-point-item">
+        <div class="privacy-point-icon">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="privacy-point-title">Models and project records</div>
+          <div class="privacy-point-desc">Models are loaded for browser viewing, and the browser may cache processed
+            geometry and extracted metadata. Saved projects store names, source URLs, format and collaboration data.
+            Bug reports may include screenshots and project references; this app does not upload model binaries.</div>
+        </div>
+      </div>
+
+      <div class="privacy-point-item">
+        <div class="privacy-point-icon">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="privacy-point-title">Connected cloud accounts</div>
+          <div class="privacy-point-desc">Cloud-provider access tokens are used to browse and load files. Egnyte tokens
+            may be stored in Prevue's database for cross-device access; provider tokens may also be cached in this
+            browser. Project and review information is not end-to-end encrypted by Prevue.</div>
+        </div>
+      </div>
+
+      <div class="privacy-point-item">
+        <div class="privacy-point-icon">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="privacy-point-title">Optional analytics</div>
+          <div class="privacy-point-desc">Google Analytics and Microsoft Clarity are disabled unless you opt in below.
+            If enabled, Prevue sends coarse usage, diagnostics and device-performance events. It does not intentionally
+            send account IDs, file names or free-text error messages.</div>
+        </div>
+      </div>
+      <label class="privacy-analytics-choice">
+        <input type="checkbox" id="privacy-analytics-consent">
+        <span>Allow optional analytics and performance measurement</span>
+      </label>
+      <p class="privacy-retention-note">Prevue does not currently enforce a comprehensive app-level retention schedule.
+        Data retention also depends on connected providers and hosting configuration.</p>
+    </div>
+
+    <div class="modal-footer">
+      <button class="pill-btn primary btn-full-width" id="btn-cloud-privacy-confirm">Save preferences</button>
+    </div>
+  </div>
+</div>

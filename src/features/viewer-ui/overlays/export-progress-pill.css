@@ -1,0 +1,61 @@
+/* Export Progress Floating Pill */
+.export-progress-pill {
+  position: fixed;
+  top: calc(var(--top-header-h, 56px) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  pointer-events: none;
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full, 9999px);
+  padding: 6px 14px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs, 12px);
+  font-weight: 500;
+  color: var(--fg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.export-progress-pill.hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translate(-50%, -8px) !important;
+}
+
+.export-pill-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border);
+  border-top-color: var(--fg);
+  border-radius: 50%;
+  animation: export-pill-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+.export-pill-label {
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+@keyframes export-pill-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .export-progress-pill {
+    top: 52px;
+    font-size: 11px;
+    padding: 5px 12px;
+    max-width: calc(100vw - 32px);
+  }
+}

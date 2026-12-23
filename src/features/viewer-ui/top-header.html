@@ -1,0 +1,214 @@
+<div class="header-left">
+  <div class="header-home-link" id="header-home-link" title="Return Home" role="button" tabindex="0">
+    <div class="logo">
+      <img src="/favicon.svg" alt="Prevue Logo" class="logo-img" width="28" height="28" />
+    </div>
+    <div class="titles">
+      <h1>Prevue</h1>
+    </div>
+  </div>
+  <div class="header-project-crumbs hidden" id="header-project-crumbs">
+    <span class="header-crumb-sep">/</span>
+    <span class="header-crumb-title" id="header-project-title" title="Active Project">Project Name</span>
+    <span class="header-crumb-sep">/</span>
+    <span class="header-crumb-badge">
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <span id="header-format-badge-text">3D</span>
+    </span>
+    <div class="header-linked-wrap hidden" id="header-linked-models-wrap">
+      <button type="button" class="header-linked-btn" id="btn-linked-models-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="header-linked-models-menu" title="View linked models">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+        </svg>
+        <span id="header-linked-models-count">+1 linked</span>
+        <svg class="header-linked-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+      <div class="header-linked-menu hidden" id="header-linked-models-menu" role="menu">
+        <div class="header-linked-menu-label" id="header-linked-menu-label">MODELS (1)</div>
+        <div class="header-linked-list" id="header-linked-models-list"></div>
+        <div class="support-dropdown-divider"></div>
+        <button type="button" class="support-dropdown-item" id="btn-header-manage-links" role="menuitem">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Manage linked models...</span>
+        </button>
+      </div>
+    </div>
+    <div class="header-history-group" id="header-history-group">
+      <button type="button" class="header-history-btn disabled" id="btn-undo" title="Undo (Ctrl+Z)" disabled aria-label="Undo">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7v6h6"></path>
+          <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+        </svg>
+      </button>
+      <button type="button" class="header-history-btn disabled" id="btn-redo" title="Redo (Ctrl+Y)" disabled aria-label="Redo">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 7v6h-6"></path>
+          <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="header-right">
+  <!-- AI MCP Status Pill (Click to Link) -->
+  <button type="button" id="mcp-status-pill" class="mcp-status-pill" title="AI Bridge (Click to view session code)" aria-label="AI Bridge">
+    <div class="mcp-brand-icons" id="mcp-brand-icons">
+      <img src="/assets/claude_logo.png" alt="Claude" class="mcp-brand-icon" title="Claude" />
+      <img src="/assets/cursor_logo.png" alt="Cursor" class="mcp-brand-icon" title="Cursor" />
+      <img src="/assets/antigravity_logo.png" alt="Antigravity" class="mcp-brand-icon" title="Antigravity" />
+    </div>
+    <span class="status-dot" id="mcp-status-dot"></span>
+    <span class="mcp-label" id="mcp-status-label">AI Bridge</span>
+  </button>
+  <button class="support-btn disabled" id="btn-open-plugins" disabled title="CAD Plugins &amp; Desktop Sync (Coming Soon)">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+      <polyline points="7 10 12 15 17 10"></polyline>
+      <line x1="12" y1="15" x2="12" y2="3"></line>
+    </svg>
+    <span class="btn-label">Plugins (Soon)</span>
+  </button>
+  <button type="button" class="header-switch-btn is-off" id="btn-toggle-textless" role="switch" aria-checked="false" title="Toggle Button Labels (Labels: OFF)" aria-label="Toggle Button Labels">
+    <span class="header-switch-label">Labels</span>
+    <span class="header-switch-track" aria-hidden="true">
+      <span class="header-switch-thumb"></span>
+    </span>
+  </button>
+  <button type="button" class="support-btn" id="btn-toggle-theme" title="Switch to Dark Mode" aria-label="Toggle Dark Mode">
+    <svg class="theme-icon-dark" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+    <svg class="theme-icon-light" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <span class="btn-label" id="theme-toggle-label">Dark</span>
+  </button>
+  <button type="button" class="support-btn" id="btn-install-app" title="Install Prevue as an App" aria-label="Install Prevue as an App">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+      <polyline points="7 10 12 15 17 10"></polyline>
+      <line x1="12" y1="15" x2="12" y2="3"></line>
+    </svg>
+    <span class="btn-label">Install App</span>
+  </button>
+  <button class="support-btn" id="btn-start-tutorial" title="Interactive Guided Tour">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10" />
+      <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" />
+    </svg>
+    <span class="btn-label">Tutorial</span>
+  </button>
+  <div class="support-dropdown-wrap" id="support-dropdown-wrap">
+    <button type="button" class="support-btn" id="btn-support-toggle" title="Reach out for customer support" aria-haspopup="true" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <path
+          d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+        </path>
+      </svg>
+      <span class="btn-label">Support</span>
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" class="support-chevron">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
+    <div class="support-dropdown-menu hidden" id="support-dropdown-menu">
+      <button type="button" class="support-dropdown-item" id="btn-report-problem">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 9v4"></path>
+          <path d="M12 17h.01"></path>
+          <path d="M10.3 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.7 3.86a2 2 0 0 0-3.4 0z"></path>
+        </svg>
+        <span>Report a Problem</span>
+      </button>
+      <div class="support-dropdown-divider"></div>
+      <button type="button" class="support-dropdown-item disabled" id="btn-support-plugins" disabled title="CAD Plugins &amp; Desktop Sync (Coming Soon)">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+        <span>CAD Plugins <span class="cloud-load-badge">(Coming Soon)</span></span>
+      </button>
+      <button type="button" class="support-dropdown-item" id="btn-open-changelog">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        <span>What's New</span>
+      </button>
+      <div class="support-dropdown-divider"></div>
+      <button type="button" class="support-dropdown-item" id="btn-open-legal">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>Legal</span>
+      </button>
+    </div>
+  </div>
+  <!-- 3D View Share Project Button -->
+  <button type="button" class="header-share-btn hidden" id="btn-header-share" title="Share Project">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="18" cy="5" r="3"></circle>
+      <circle cx="6" cy="12" r="3"></circle>
+      <circle cx="18" cy="19" r="3"></circle>
+      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+    </svg>
+    <span>Share</span>
+  </button>
+  <!-- User Account Dropdown -->
+  <div class="user-dropdown-wrap" id="user-dropdown-wrap">
+    <div id="user-profile" class="user-profile hidden" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" title="Account settings">
+      <div class="user-info">
+        <img id="user-avatar" src="" alt="" class="avatar" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+        <span id="user-name">User</span>
+      </div>
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" class="support-chevron">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </div>
+    <div class="user-dropdown-menu hidden" id="user-dropdown-menu">
+      <div class="user-dropdown-header">
+        <span id="user-dropdown-name" class="user-dropdown-name">User</span>
+        <span id="user-dropdown-email" class="user-dropdown-email">user@firm.com</span>
+      </div>
+      <button type="button" class="support-dropdown-item" id="btn-clear-model-cache" title="Delete all cached 3D models and geometry">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          <line x1="10" y1="11" x2="10" y2="17"></line>
+          <line x1="14" y1="11" x2="14" y2="17"></line>
+        </svg>
+        <span>Clear Model Cache</span>
+      </button>
+      <div class="support-dropdown-divider" id="divider-clear-cache"></div>
+      <button class="support-dropdown-item user-dropdown-logout-btn" id="btn-logout">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </div>
+</div>

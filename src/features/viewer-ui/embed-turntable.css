@@ -1,0 +1,123 @@
+/* Embed Mode & Turntable Controls */
+body.is-embed-mode .top-header,
+body.is-embed-mode .left-sidebar-stack,
+body.is-embed-mode .right-sidebar-stack,
+body.is-embed-mode #toolbar {
+    display: none !important;
+}
+
+body.is-embed-mode #loading-overlay {
+    background: #ffffff !important;
+}
+
+.embed-brand-pill {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--btn-h, 36px);
+    padding: 0 14px 0 10px;
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--btn-r, 20px);
+
+    text-decoration: none;
+    color: var(--fg);
+    user-select: none;
+    pointer-events: auto;
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.embed-brand-pill:hover {
+    background: var(--hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+}
+
+.embed-brand-pill .logo-img {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+
+.embed-brand-pill .brand-title {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    line-height: 1;
+}
+
+.embed-turntable-pill {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--btn-r, 20px);
+
+    padding: 3px 6px;
+    gap: 4px;
+}
+
+.embed-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 10px;
+    border: none;
+    background: var(--card);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: var(--r-sm, 8px);
+    transition: background-color 0.15s ease;
+}
+
+.embed-pill-btn:hover {
+    background: var(--hover);
+}
+
+.embed-pill-divider {
+    width: 1px;
+    height: 16px;
+    background: var(--border);
+}
+
+@media (max-width: 600px) {
+    .embed-brand-pill {
+        top: 12px;
+        left: 12px;
+        height: 32px;
+        padding: 0 10px 0 8px;
+        gap: 6px;
+    }
+
+    .embed-brand-pill .logo-img {
+        width: 18px;
+        height: 18px;
+    }
+
+    .embed-brand-pill .brand-title {
+        font-size: 13px;
+    }
+
+    .embed-turntable-pill {
+        bottom: 12px;
+        right: 12px;
+    }
+}

@@ -1,0 +1,207 @@
+/* ── DESIGN TOKENS ── */
+/* 
+   Centralized variables for colors, spacing, and effects. 
+   These define the visual DNA of the entire app.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* ── Typography Tokens ── */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Syne', var(--font-sans);
+  --font-mono: 'JetBrains Mono', monospace;
+  --tracking-tight: -0.025em;
+
+  /* Font Sizes */
+  --fs-xs: 0.6875rem;   /* 11px */
+  --fs-sm: 0.8125rem;   /* 13px */
+  --fs-base: 0.875rem;  /* 14px */
+  --fs-md: 0.9375rem;   /* 15px */
+  --fs-lg: 1.05rem;     /* 17px */
+  --fs-xl: 1.25rem;     /* 20px */
+  --fs-2xl: 1.5rem;     /* 24px */
+
+  /* Font Weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Line Heights */
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.6;
+
+  /* UI Colors: Used for backgrounds and text contrast */
+  --bg: #f4f4f5;
+  /* Global page background (behind the viewer) */
+  --fg: #18181b;
+  /* Primary text and dark elements (Buttons/Logos) */
+  --muted: #71717a;
+  /* Secondary text, captions, and inactive icons */
+
+  /* Glassmorphism & Cards: Used for all floating UI panels */
+  --card: rgba(255, 255, 255, 0.88);
+  /* Semi-transparent panel background */
+  --border: rgba(0, 0, 0, 0.08);
+  /* Soft subtle borders for cards/dividers */
+  --hover: rgba(0, 0, 0, 0.05);
+  /* Light hover states for buttons/rows */
+
+  /* Active / Action States: Used for highlighting selected tools or projects */
+  --active-bg: #18181b;
+  /* Background for highlighted tools (e.g., 'Highlight' btn) */
+  --active-fg: #fff;
+  /* Text on active/dark backgrounds */
+
+  /* Semantic Feedback & Status Colors (No Blue) */
+  --success: #10b981;
+  --success-bg: #ecfdf5;
+  --success-fg: #064e3b;
+
+  --warning: #18181b;
+  --warning-bg: #f4f4f5;
+  --warning-fg: #18181b;
+
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+  --danger-fg: #7f1d1d;
+  --danger-border: #fca5a5;
+
+  /* Accent & Comment Pin Tokens */
+  --accent: #8b5cf6;
+  --accent-hover: #7c3aed;
+  --accent-light: #f5f3ff;
+
+  /* Shadows & Radius: Define the modern "soft" look of the app */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08);
+  /* Deep shadow for centered modals */
+
+  --r-sm: 8px;
+  /* Small radius for toolbar items */
+  --r-md: 12px;
+  /* Standard radius for sidebar cards */
+  --r-lg: 18px;
+  /* Large radius for main start-screen modals */
+  --r-full: 9999px;
+  /* Pill shapes */
+
+  /* ── Standard Button & Pill Tokens ── */
+  --btn-h: 36px;
+  --btn-pad-x: 16px;
+  --btn-pad-y: 8px;
+  --btn-gap: 8px;
+  --btn-fs: 0.65rem;
+  --btn-fw: var(--fw-medium, 500);
+  --btn-r: var(--r-full, 9999px);
+
+  /* ── Layout & Dimensions ── */
+  /* ── Mobile Safe Area Tokens ── */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --header-h: 60px;
+  --header-pad-x: 24px;
+  --header-pad-y: 16px;
+
+  --sb-left-w: 310px;
+  --sb-right-w: 380px;
+  --sb-top: 76px;
+  --sb-bottom: 150px;
+  --sb-gap: 12px;
+
+  --toolbar-bottom: 24px;
+  --toolbar-gap: 8px;
+  --touch-target-min: 44px;
+  --viewcube-size: 120px;
+
+  /* ── Spacing Tokens ── */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+
+  /* ── Transitions & Animations ── */
+  --trans-fast: 0.15s ease;
+  --trans-normal: 0.2s ease;
+  --trans-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ── Z-Index Layers ── */
+  --z-canvas: 1;
+  --z-landing-bg: 2;
+  --z-underlay: 10;
+  --z-sidebar: 100;
+  --z-toolbar: 200;
+  --z-modal: 1000;
+  --z-header: 1200;
+  --z-overlay: 4000;
+  --z-toast: 5000;
+
+  /* ── Amber / Warning Extended ── */
+  --warning-dark: #18181b;
+  --warning-bg-subtle: rgba(0, 0, 0, 0.04);
+  --warning-border: rgba(0, 0, 0, 0.12);
+
+  /* ── Active State Extended ── */
+  --active-bg-hover: #333;
+
+  /* ── Glassmorphism Blur Tokens ── */
+  --blur-sm: blur(8px);
+  --blur-md: blur(12px);
+  --blur-lg: blur(16px);
+  --blur-xl: blur(20px);
+  --blur-2xl: blur(24px);
+
+  /* ── Success Extended ── */
+  --success-dark: #059669;
+  --success-border: rgba(16, 185, 129, 0.25);
+
+  /* ── Danger Extended ── */
+  --danger-bg-subtle: rgba(239, 68, 68, 0.08);
+}
+
+/* ── Dark Mode Design Tokens ── */
+:root[data-theme="dark"],
+body.is-dark-mode {
+  --bg: #121214;
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+  --card: rgba(24, 24, 27, 0.90);
+  --border: rgba(255, 255, 255, 0.12);
+  --hover: rgba(255, 255, 255, 0.08);
+  --active-bg: #f4f4f5;
+  --active-fg: #18181b;
+  --active-bg-hover: #e4e4e7;
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
+  --accent-light: rgba(167, 139, 250, 0.15);
+  --success-bg: rgba(16, 185, 129, 0.15);
+  --success-fg: #34d399;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --danger-fg: #fca5a5;
+  --warning-dark: #f4f4f5;
+  --warning-bg: #27272a;
+  --warning-bg-subtle: rgba(255, 255, 255, 0.06);
+  --warning-border: rgba(255, 255, 255, 0.16);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* ── Responsive variable overrides ── */
+@media (max-width: 1024px) {
+  :root {
+    --header-h: 56px; /* Tablet: compressed header padding = 10px*2 + ~36px content */
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-h: 52px; /* Phone: further compressed header */
+  }
+}
+

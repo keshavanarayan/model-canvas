@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <script src="/oauth-callback.js"></script>
+  <!-- CSP: external model downloads always route through *.workers.dev proxy — raw CDN/cloud domains are excluded -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    connect-src 'self' blob: data:
+      https://unpkg.com https://cdn.jsdelivr.net
+      https://*.supabase.co wss://*.supabase.co
+      https://*.workers.dev
+      wss://*.trycloudflare.com https://*.trycloudflare.com
+      ws://localhost:8765 ws://127.0.0.1:8765
+      https://api.mapbox.com https://events.mapbox.com
+      https://*.googleapis.com https://accounts.google.com
+      https://*.zoho.com https://*.zoho.in https://*.zoho.eu https://*.zoho.com.au https://*.zohoexternal.in https://*.zohoexternal.com https://*.zohodl.com
+      https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com
+      https://*.clarity.ms https://c.bing.com;
+    script-src 'self' 'wasm-unsafe-eval' blob:
+      https://unpkg.com https://cdn.jsdelivr.net
+      https://api.mapbox.com
+      https://apis.google.com https://accounts.google.com
+      https://www.googletagmanager.com
+      https://www.clarity.ms https://*.clarity.ms;
+    frame-src 'self'
+      https://accounts.google.com https://docs.google.com https://drive.google.com https://content.googleapis.com;
+    worker-src 'self' blob:;
+    style-src 'self' 'unsafe-inline' https://api.mapbox.com https://fonts.googleapis.com https://accounts.google.com;
+    font-src 'self' data: https://fonts.gstatic.com;
+    img-src 'self' blob: data: https:
+      https://*.google-analytics.com https://*.googletagmanager.com
+      https://*.clarity.ms https://c.bing.com;
+    media-src 'self' blob: data:;
+  " />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#18181b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Prevue" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="/ifc-lite_bg.wasm" as="fetch" crossorigin="anonymous">
+  <link rel="preload" href="/rvt_wasm_bg.wasm" as="fetch" crossorigin="anonymous">
+  <link rel="stylesheet"
+    href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.css" type="text/css">
+  <title>Prevue | AEC 3D Review Suite — Real-time BIM, Rhino & SketchUp Collaboration</title>
+  <meta name="description"
+    content="Prevue is a cloud-based AEC 3D review suite. Synchronize, inspect, section cut, and collaborate on Rhino (.3dm), SketchUp (.skp), and IFC models in real time." />
+  <meta name="keywords"
+    content="AEC 3D, Rhino 3D viewer, SketchUp viewer online, IFC viewer, BIM collaboration, 3D model review, Spacio Techtonics, cloud CAD sync" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="model-canvas | Web 3D Review Suite" />
+  <meta property="og:description"
+    content="Browser-based 3D model viewer and review application." />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="model-canvas | Web 3D Review Suite" />
+  <meta name="twitter:description"
+    content="Browser-based 3D model viewer and review application." />
+
+  <link rel="stylesheet" href="/src/style.css">
+  <!-- rhino3dm.js library matching local rhino3dm.wasm (v8.17.0) -->
+  <script src="/rhino3dm.js"></script>
+</head>
+
+<body class="is-landing">
+  <!-- Instant App Boot Loader with Animated Logo Video -->
+  <div id="app-preloader" class="app-preloader">
+    <div class="preloader-card">
+      <div class="preloader-video-wrap">
+        <video id="preloader-video" class="preloader-video" src="/assets/preloader-lowres.mp4" autoplay loop muted playsinline preload="auto"></video>
+      </div>
+      <span class="preloader-status">Loading suite…</span>
+    </div>
+  </div>
+
+  <div id="landing-background"></div>
+  <div id="app">
+    <div id="viewer-container"></div>
+    <div id="mapbox-container"></div>
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

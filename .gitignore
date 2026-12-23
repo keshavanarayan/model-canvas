@@ -1,0 +1,62 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment
+.env
+prod.env
+*.env
+*.local
+
+# Dependencies
+node_modules
+
+# Build
+dist
+dist-ssr
+*.tsbuildinfo
+crates/**/target/
+
+# Project specific
+*rhino3dmviewer-9a0e3efd497c.json
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.skp
+*.3dm
+
+# Extension Packages & Build Outputs
+extensions/**/bin/
+extensions/**/obj/
+extensions/packages/*
+!extensions/packages/README.md
+extensions/build_rhp_staging/
+/packages/
+!src/packages/**
+# Reference repositories
+/drop-3d-view/
+
+
+
+scratch/
+
+# Test Artifacts & Mobile Screenshots
+tests/screenshots/
+
+# Local test models & editor metadata
+.figma/
+test-models/
+screenshots/

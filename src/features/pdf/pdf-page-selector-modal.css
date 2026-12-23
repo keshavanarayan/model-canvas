@@ -1,0 +1,218 @@
+/* PDF Page Selector Modal — Prevue Engineering Standards (Neutral Dark/Light Palette) */
+
+.pdf-selector-overlay {
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  padding: 16px;
+  background: rgba(24, 24, 27, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 1;
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pdf-selector-overlay.hidden {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.pdf-selector-modal-card {
+  width: 100%;
+  max-width: 680px;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--card, rgba(255, 255, 255, 0.92));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+  border-radius: var(--r-lg, 16px);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.18), 0 0 1px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  animation: pdfModalScaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pdfModalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.pdf-selector-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.pdf-selector-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pdf-selector-quick-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pdf-range-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pdf-range-input {
+  min-height: 36px;
+  width: 116px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+  background: var(--card, #ffffff);
+  color: var(--fg, #18181b);
+  font-size: 12px;
+  outline: none;
+}
+
+.pdf-range-input:focus {
+  border-color: #f59e0b;
+}
+
+.pdf-pill-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+  background: var(--surface, rgba(244, 244, 245, 0.8));
+  color: var(--fg, #18181b);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.pdf-pill-btn:hover {
+  background: var(--surface-hover, rgba(228, 228, 231, 0.9));
+}
+
+.pdf-selector-count-summary {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted, #71717a);
+}
+
+.pdf-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px;
+  background: var(--surface-sunken, rgba(244, 244, 245, 0.7));
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+  border-radius: 12px;
+  overflow-y: auto;
+  max-height: 48vh;
+}
+
+.pdf-page-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: var(--card, #ffffff);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+  user-select: none;
+}
+
+.pdf-page-card:hover {
+  border-color: rgba(113, 113, 122, 0.35);
+}
+
+.pdf-page-card.selected {
+  border-color: #f59e0b;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.16);
+}
+
+.pdf-page-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.pdf-page-thumb-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.pdf-page-thumb-placeholder {
+  font-size: 11px;
+  color: #71717a;
+}
+
+.pdf-page-checkbox {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  accent-color: #f59e0b;
+  cursor: pointer;
+  margin: 0;
+}
+
+.pdf-page-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg, #18181b);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .pdf-selector-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .pdf-selector-modal-body {
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .pdf-selector-grid {
+    grid-template-columns: 1fr;
+  }
+}

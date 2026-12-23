@@ -1,0 +1,40 @@
+<!-- Layers Card -->
+<div id="layers-card" class="nav-card hidden hierarchy-card">
+  <div id="layers-toggle-header" class="panel-header-clickable">
+    <div class="panel-label">Hierarchy</div>
+    <div class="panel-header-actions hierarchy-header-actions">
+      <button id="btn-tree-mode-layer" class="pill-btn primary panel-action-pill hierarchy-tab-btn" title="Group by Discipline / Layer">
+        Layers
+      </button>
+      <button id="btn-tree-mode-storey" class="pill-btn secondary panel-action-pill hierarchy-tab-btn" title="Group by Building Storey / Level">
+        Levels
+      </button>
+      <button id="btn-tree-mode-element" class="pill-btn secondary panel-action-pill hierarchy-tab-btn" title="Search & Inspect individual BIM Elements (Ctrl+F)">
+        Elements
+      </button>
+      <button id="btn-toggle-color-mode" class="pill-btn secondary panel-action-pill hierarchy-tab-btn" title="Toggle Color by Material / Category">
+        Material
+      </button>
+    </div>
+    <svg id="layers-chevron" class="chevron-icon" viewBox="0 0 24 24" width="16" height="16" fill="none"
+      stroke="currentColor" stroke-width="2">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </div>
+  
+  <!-- Quick Actions & Search Toolbar -->
+  <div class="layers-toolbar">
+    <div class="layers-search-wrap">
+      <svg class="layers-search-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input id="layer-search-input" type="text" class="panel-search-field layers-search-input" placeholder="Filter layers..." spellcheck="false" autocomplete="off" />
+      <button id="btn-clear-layer-search" class="search-clear-btn hidden" title="Clear filter">×</button>
+    </div>
+  </div>
+
+  <div id="layers-content" class="panel-content hierarchy-content">
+    <div id="layer-list" class="layer-list layer-list-scroll"></div>
+  </div>
+</div>

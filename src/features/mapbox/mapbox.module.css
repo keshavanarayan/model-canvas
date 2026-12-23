@@ -1,0 +1,34 @@
+.mapboxContainer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  /* Behind the viewer */
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.mapboxContainer :global(.visible) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.geocoderWrapper {
+  width: 100%;
+}
+
+.geocoderWrapper :global(.mapboxgl-ctrl-geocoder) {
+  width: 100%;
+  max-width: none;
+  box-shadow: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--hover);
+  font-family: inherit;
+}
+
+.geocoderWrapper :global(.mapboxgl-ctrl-geocoder--input) {
+  height: 40px;
+  padding: 10px 10px 10px 40px;
+  color: var(--fg);
+}

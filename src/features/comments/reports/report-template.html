@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{TITLE}}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap">
+    <style>
+        /* STYLES_PLACEHOLDER */
+    </style>
+</head>
+<body>
+
+<!-- ── Screen-only print bar ── -->
+<div class="print-bar no-print">
+    <div class="print-title">📄 {{PROJECT_NAME}} — Issues Report ({{TOTAL}} issues)</div>
+    <button id="btn-report-print" class="btn-print" onclick="window.focus(); window.print();">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print / Save as PDF
+    </button>
+    <button id="btn-report-close" class="btn-close" onclick="window.close()">✕ Close</button>
+</div>
+
+<!-- ── Page 1: Cover / Summary ── -->
+<div class="cover-page">
+    <div class="page-header">
+        <div class="page-header-left">
+            <div class="page-header-title">{{PROJECT_NAME}} &mdash; AEC Issues Report</div>
+            <div class="page-header-sub">Generated: {{DATE}}</div>
+        </div>
+        <div class="brand-badge">
+            {{PREVUE_LOGO}}
+            <div class="brand-text">
+                <div class="brand-name">PREVUE</div>
+                <div class="brand-tag">3D Cloud Review Suite</div>
+            </div>
+        </div>
+    </div>
+    <div class="page-divider"></div>
+
+    <div class="stats-row">
+        <span class="badge badge-total">Total: {{TOTAL}}</span>
+        <span class="badge badge-open">Open: {{OPEN}}</span>
+        <span class="badge badge-resolved">Resolved: {{RESOLVED}}</span>
+    </div>
+
+    <div class="section-title">Review Summary Table</div>
+    <table>
+        <thead>
+            <tr>
+                <th class="col-num">#</th>
+                <th class="col-status">Status</th>
+                <th>Title</th>
+                <th class="col-author">Author</th>
+                <th class="col-date">Date</th>
+                <th class="col-coords">Coords (X, Y, Z)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{SUMMARY_ROWS}}
+        </tbody>
+    </table>
+</div>
+
+<!-- ── Pages 2+: One issue per A4 ── -->
+{{DETAILED_PAGES}}
+
+<script>
+    function triggerPrint() {
+        try {
+            window.focus();
+            window.print();
+        } catch (e) {
+            console.error('Print failed:', e);
+        }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        var btn = document.getElementById('btn-report-print');
+        if (btn) btn.onclick = triggerPrint;
+        var closeBtn = document.getElementById('btn-report-close');
+        if (closeBtn) closeBtn.onclick = function() { window.close(); };
+    });
+    setTimeout(function() {
+        var btn = document.getElementById('btn-report-print');
+        if (btn) btn.onclick = triggerPrint;
+        var closeBtn = document.getElementById('btn-report-close');
+        if (closeBtn) closeBtn.onclick = function() { window.close(); };
+    }, 100);
+</script>
+</body>
+</html>

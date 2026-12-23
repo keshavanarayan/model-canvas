@@ -1,0 +1,246 @@
+/* ── Interaction Feature Styles ── */
+/* Extracted from viewer properties and toolbar v2-32-6 */
+
+.properties-panel {
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.25s, transform 0.25s;
+  padding: 0;
+}
+
+.properties-panel.hidden {
+  display: none !important;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-8px);
+}
+
+/* ── Collapsed Compressed Pill Mode ── */
+.properties-panel.collapsed {
+  width: fit-content !important;
+  min-width: 44px;
+  max-width: 180px;
+  border-radius: var(--r-full, 9999px) !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.properties-panel.collapsed .properties-content,
+.properties-panel.collapsed .panel-content {
+  display: none !important;
+}
+
+.properties-panel.collapsed .panel-header-clickable {
+  padding: 8px 14px !important;
+  min-height: 36px;
+  border-radius: var(--r-full, 9999px);
+  gap: 8px;
+}
+
+.properties-panel.collapsed .panel-label {
+  font-size: var(--fs-sm, 0.8125rem);
+  font-weight: var(--fw-semibold, 600);
+  white-space: nowrap;
+}
+
+.properties-panel.collapsed .chevron-icon {
+  transform: rotate(-90deg);
+}
+
+.properties-panel:not(.collapsed) .chevron-icon {
+  transform: rotate(0deg);
+}
+
+.properties-content {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.prop-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.prop-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-sm, 0.8125rem);
+}
+
+.prop-row:last-child {
+  border-bottom: none;
+}
+
+.prop-key {
+  color: var(--muted);
+  flex-shrink: 0;
+  font-size: var(--fs-xs, 0.75rem);
+  font-weight: var(--fw-medium, 500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 45%;
+}
+
+.prop-value {
+  color: var(--fg);
+  text-align: right;
+  font-size: var(--fs-sm, 0.8125rem);
+  word-break: break-all;
+}
+
+.prop-value.mono {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--fs-xs, 0.72rem);
+  color: var(--muted);
+}
+
+.prop-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 8px 0;
+}
+
+/* ── Focus Mode Slider ── */
+.focus-slider {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  outline: none;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+.focus-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--fg);
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.focus-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: var(--active-bg);
+}
+
+.prop-btn-icon {
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.prop-color-val {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prop-color-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  background-color: var(--swatch-color, transparent);
+}
+
+.prop-focus-slider-wrap {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prop-focus-slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-xs, 0.75rem);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.prop-focus-slider {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  outline: none;
+  margin: 6px 0;
+  cursor: pointer;
+}
+
+.prop-focus-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--fg);
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.prop-focus-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: var(--active-bg);
+}
+
+/* ── Marquee Box Selection ── */
+.selection-marquee {
+  position: absolute;
+  pointer-events: none;
+  z-index: 45;
+  background: rgba(0, 0, 0, 0.08);
+  border: 1.5px dashed rgba(0, 0, 0, 0.75);
+  border-radius: 2px;
+  backdrop-filter: blur(1px);
+  will-change: top, left, width, height;
+}
+
+.selection-marquee.hidden {
+  display: none !important;
+}
+
+.panel-label-spaced {
+  margin-top: 8px;
+}
+
+
+
+/* ── Properties Action Buttons ── */
+.prop-action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.prop-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}

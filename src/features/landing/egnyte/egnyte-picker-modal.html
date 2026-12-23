@@ -1,0 +1,71 @@
+<!-- Egnyte In-App File Browser & Picker Modal -->
+<div id="modal-egnyte-picker" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal modal-md privacy-modal-card">
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <div class="modal-icon-badge">
+            <img src="/assets/egnyte_logo.png" alt="Egnyte" class="cloud-guide-brand-icon" />
+          </div>
+          <h3 class="modal-title">Egnyte</h3>
+        </div>
+        <button id="btn-close-egnyte-picker" class="icon-btn sm" title="Close (Escape)" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-subtitle">Browse and select 3D models from your Egnyte cloud storage.</p>
+      <div class="egnyte-notice-callout">
+        <b>Enterprise Storage:</b> Browse team folders in <b>/Shared</b> or enter a direct file link.
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <!-- Auth Gate View -->
+      <div id="egnyte-auth-gate" class="egnyte-auth-gate-stack">
+        <p class="egnyte-auth-prompt">Connect your Egnyte domain to sign in and browse 3D models.</p>
+        
+        <div class="egnyte-field-group">
+          <label for="input-egnyte-domain" class="egnyte-field-label">Company Domain:</label>
+          <input type="text" id="input-egnyte-domain" placeholder="yourcompany.egnyte.com" class="url-input" />
+        </div>
+
+        <button class="pill-btn primary" id="btn-egnyte-oauth">
+          <img src="/assets/egnyte_logo.png" alt="Egnyte" class="cloud-guide-brand-icon" />
+          <span>Sign in with Egnyte</span>
+        </button>
+
+        <!-- Collapsible Manual API Token under a Chevron -->
+        <div class="egnyte-advanced-accordion">
+          <button type="button" class="egnyte-accordion-toggle" id="btn-toggle-egnyte-manual" aria-expanded="false">
+            <span class="egnyte-accordion-title">Manual API Token (Advanced)</span>
+            <svg class="egnyte-chevron-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="egnyte-accordion-content hidden" id="egnyte-manual-token-group">
+            <input type="password" id="input-egnyte-token" placeholder="Egnyte OAuth / API Bearer Token" class="url-input" />
+            <button class="pill-btn secondary" id="btn-egnyte-connect">Connect with Token</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Browser View -->
+      <div id="egnyte-browser-content" class="egnyte-browser-container hidden">
+        <div class="egnyte-browser-path" id="egnyte-current-path">📁 /Shared /</div>
+        <div class="egnyte-file-list" id="egnyte-file-list">
+          <div class="egnyte-empty-msg">Loading Egnyte files…</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer egnyte-modal-footer">
+      <div class="egnyte-footer-status-group">
+        <span class="egnyte-account-status" id="egnyte-account-status">Not connected</span>
+        <button class="pill-btn secondary hidden" id="btn-egnyte-logout">Disconnect</button>
+      </div>
+      <button class="pill-btn secondary" id="btn-cancel-egnyte-picker">Close</button>
+    </div>
+  </div>
+</div>

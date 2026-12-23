@@ -1,0 +1,60 @@
+<!-- Dropbox Cloud Model Loader & Chooser Modal -->
+<div id="modal-dropbox-picker" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal modal-md privacy-modal-card">
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <div class="modal-icon-badge">
+            <img src="/assets/dropbox_logo.png" alt="Dropbox" class="cloud-guide-brand-icon" />
+          </div>
+          <h3 class="modal-title">Dropbox</h3>
+        </div>
+        <button id="btn-close-dropbox-picker" class="icon-btn sm" title="Close (Escape)" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-subtitle">Browse and select 3D models directly from Dropbox.</p>
+      <div class="dropbox-notice-callout">
+        <b>Direct Chooser:</b> Launch the official Dropbox Chooser or paste any Dropbox share link below.
+      </div>
+    </div>
+
+    <div class="modal-body modal-body-stack">
+      <!-- Chooser Section -->
+      <div class="dropbox-field-group">
+        <label for="input-dropbox-app-key" class="dropbox-field-label">Dropbox App Key (for Chooser):</label>
+        <input type="text" id="input-dropbox-app-key" placeholder="Enter Dropbox App Key" class="url-input" />
+      </div>
+
+      <button class="pill-btn primary" id="btn-launch-dropbox-chooser">
+        <img src="/assets/dropbox_logo.png" alt="Dropbox" class="cloud-guide-brand-icon" />
+        <span>Launch Dropbox Chooser</span>
+      </button>
+
+      <div class="egnyte-divider-row">
+        <span class="egnyte-divider-line"></span>
+        <span class="egnyte-divider-text">OR PASTE SHARE LINK</span>
+        <span class="egnyte-divider-line"></span>
+      </div>
+
+      <!-- Share Link Section -->
+      <div class="dropbox-field-group">
+        <label for="input-dropbox-url" class="dropbox-field-label">Dropbox Share Link:</label>
+        <input type="text" id="input-dropbox-url" placeholder="https://www.dropbox.com/s/... or /scl/fi/..." class="url-input" />
+      </div>
+
+      <div class="dropbox-field-group">
+        <label for="input-dropbox-name" class="dropbox-field-label">Project Name (optional):</label>
+        <input type="text" id="input-dropbox-name" placeholder="Project Name" class="url-input" />
+      </div>
+
+      <button class="pill-btn secondary" id="btn-submit-dropbox-load">Open Share Link</button>
+    </div>
+
+    <div class="modal-footer">
+      <button class="pill-btn secondary" id="btn-cancel-dropbox-picker">Close</button>
+    </div>
+  </div>
+</div>

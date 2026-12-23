@@ -1,0 +1,258 @@
+/* ── LAYOUT STYLES ── */
+/* Manages positioning of primary sidebars and viewport overlays. */
+
+/* ── Left Sidebar Stack ── */
+.left-sidebar-stack {
+  position: absolute;
+  left: 20px;
+  top: var(--sb-top, 76px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-gap, 12px);
+  pointer-events: none;
+  z-index: var(--z-sidebar, 100);
+  width: var(--sb-left-w);
+  bottom: var(--sb-bottom, 90px);
+  max-height: calc(100vh - (var(--sb-top, 76px) + var(--sb-bottom, 90px)));
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+  background: none;
+}
+
+.left-sidebar-stack::-webkit-scrollbar {
+  width: 0;
+}
+
+.left-sidebar-stack > * {
+  position: relative !important;
+  left: 0 !important;
+  top: 0 !important;
+  pointer-events: auto;
+  width: 100%;
+}
+
+.left-sidebar-stack > .nav-card.collapsed {
+  width: fit-content !important;
+  min-width: 44px;
+  max-width: 180px;
+  border-radius: var(--r-full, 9999px) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.left-sidebar-stack > .nav-card.collapsed > :not(.panel-header-clickable) {
+  display: none !important;
+}
+
+/* ── Right Sidebar Stack ── */
+.right-sidebar-stack {
+  position: absolute;
+  right: 20px;
+  top: var(--sb-top, 76px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sb-gap, 12px);
+  pointer-events: none;
+  z-index: var(--z-sidebar, 100);
+  width: var(--sb-right-w);
+  bottom: var(--sb-bottom, 90px);
+  max-height: calc(100vh - (var(--sb-top, 76px) + var(--sb-bottom, 90px)));
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+}
+
+.right-sidebar-stack.has-active-thread,
+.right-sidebar-stack:has(.has-active-thread) {
+  width: min(720px, calc(100vw - 40px)) !important;
+  max-width: 720px !important;
+  overflow-x: visible !important;
+}
+
+/* Collapse hierarchy card when chat discussion thread is active in right sidebar */
+.right-sidebar-stack.has-active-thread #layers-card,
+.right-sidebar-stack:has(.has-active-thread) #layers-card {
+  width: fit-content !important;
+  min-width: 44px;
+  max-width: 180px;
+  border-radius: var(--r-full, 9999px) !important;
+  box-shadow: var(--shadow-sm) !important;
+  margin-left: auto;
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+}
+
+.right-sidebar-stack.has-active-thread #layers-card > :not(.panel-header-clickable),
+.right-sidebar-stack:has(.has-active-thread) #layers-card > :not(.panel-header-clickable),
+.right-sidebar-stack.has-active-thread #layers-card .panel-header-actions,
+.right-sidebar-stack:has(.has-active-thread) #layers-card .panel-header-actions {
+  display: none !important;
+}
+
+.right-sidebar-stack > * {
+  position: relative !important;
+  right: 0 !important;
+  top: 0 !important;
+  pointer-events: auto;
+  width: 100%;
+}
+
+.right-sidebar-stack > .nav-card.collapsed {
+  width: fit-content !important;
+  min-width: 44px;
+  max-width: 180px;
+  border-radius: var(--r-full, 9999px) !important;
+  box-shadow: var(--shadow-sm) !important;
+  margin-left: auto;
+}
+
+.nav-card.collapsed .panel-header-actions {
+  display: none !important;
+}
+
+.right-sidebar-stack > .nav-card.collapsed > :not(.panel-header-clickable) {
+  display: none !important;
+}
+
+/* ── Responsive Tablet & Mobile Sidebar Rules ── */
+@media (max-width: 1024px) {
+  :root {
+    --sb-left-w: auto;
+    --sb-right-w: auto;
+  }
+
+  /* Keep stacks positioned at top edges without blocking center 3D viewport */
+  .left-sidebar-stack {
+    left: 12px;
+    right: auto;
+    top: 68px;
+    bottom: auto;
+    width: auto;
+    max-width: calc(100vw - 24px);
+    max-height: none;
+    gap: 8px;
+    z-index: 120;
+  }
+
+  .right-sidebar-stack {
+    right: 12px;
+    left: auto;
+    top: 68px;
+    bottom: auto;
+    width: auto;
+    max-width: calc(100vw - 24px);
+    max-height: none;
+    gap: 8px;
+    z-index: 120;
+    align-items: flex-end;
+  }
+
+  /* Compressed Mode: collapsed cards become compact touch-friendly pills */
+  .left-sidebar-stack > .nav-card.collapsed,
+  .right-sidebar-stack > .nav-card.collapsed {
+    width: auto !important;
+    min-width: 44px;
+    max-width: 160px;
+    border-radius: 9999px !important;
+    background: var(--card) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12) !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .nav-card.collapsed .panel-header-clickable {
+    padding: 8px 14px !important;
+    min-height: 40px;
+    gap: 6px;
+  }
+
+  .nav-card.collapsed .panel-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-card.collapsed .panel-header-actions {
+    display: none !important;
+  }
+
+  .nav-card.collapsed .chevron-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Expanded Mode: focused sheet overlay when user taps on tablet/mobile */
+  .left-sidebar-stack > .nav-card:not(.collapsed),
+  .right-sidebar-stack > .nav-card:not(.collapsed) {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    top: 68px !important;
+    width: min(360px, calc(100vw - 24px)) !important;
+    max-height: calc(100vh - 160px) !important;
+    z-index: 250 !important;
+    background: var(--card) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border) !important;
+    border-radius: var(--r-md, 12px) !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28) !important;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .right-sidebar-stack > .nav-card:not(.collapsed) {
+    left: auto !important;
+    right: 12px !important;
+  }
+
+  .nav-card:not(.collapsed) .panel-content {
+    max-height: calc(100vh - 230px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ── Phone Sidebar Overrides ── */
+@media (max-width: 640px) {
+  /* Shift stacks down to match the smaller phone header */
+  .left-sidebar-stack {
+    top: 56px;
+    left: 8px;
+    max-width: calc(50vw - 12px); /* Never wider than half screen on phone */
+  }
+
+  .right-sidebar-stack {
+    top: 56px;
+    right: 8px;
+    max-width: calc(50vw - 12px);
+  }
+
+  /* Smaller collapsed pill text on phone */
+  .nav-card.collapsed .panel-label {
+    max-width: 80px;
+  }
+
+  /* Expanded panel fills screen width with safe margins */
+  .left-sidebar-stack > .nav-card:not(.collapsed),
+  .right-sidebar-stack > .nav-card:not(.collapsed) {
+    left: 8px !important;
+    right: 8px !important;
+    top: 56px !important;
+    width: calc(100vw - 16px) !important;
+    max-height: calc(100dvh - 150px) !important;
+  }
+}
+
+/* ── CSS2D Label Canvas Overlay ── */
+.css2d-label-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}

@@ -1,0 +1,66 @@
+# Default settings (used for main and anything not specified below)
+[build]
+  command = "npm run build"
+  publish = "dist"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!extensions' ':!worker-*' ':!mcp-server' ':!*.md'"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    Permissions-Policy = "unload=(self)"
+
+
+# 2. Proxy landing page routes to prevue-landing-page
+[[redirects]]
+  from = "/pricing"
+  to = "https://prevue-landing-page.netlify.app/pricing"
+  status = 200
+  force = true
+
+
+[[redirects]]
+  from = "/demo"
+  to = "https://prevue-landing-page.netlify.app/demo"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/product"
+  to = "https://prevue-landing-page.netlify.app/product"
+  status = 200
+  force = true
+
+
+[[redirects]]
+  from = "/privacy"
+  to = "https://prevue-landing-page.netlify.app/privacy"
+  status = 200
+  force = true
+
+
+[[redirects]]
+  from = "/docs"
+  to = "https://prevue-landing-page.netlify.app/docs"
+  status = 200
+  force = true
+
+
+[[redirects]]
+  from = "/terms"
+  to = "https://prevue-landing-page.netlify.app/terms"
+  status = 200
+  force = true
+
+
+[[redirects]]
+  from = "/assets/aistudio/*"
+  to = "https://prevue-landing-page.netlify.app/assets/aistudio/:splat"
+  status = 200
+  force = true
+
+
+[[redirects]]
+  from = "/images/*"
+  to = "https://prevue-landing-page.netlify.app/images/:splat"
+  status = 200
+  force = true

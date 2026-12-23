@@ -1,0 +1,212 @@
+/**
+ * MCP Modal Styles
+ * Dedicated styling for the Prevue Model Context Protocol bridge interface.
+ */
+
+.mcp-status-box {
+    background: var(--hover);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm, 8px);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mcp-subscription-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: var(--r-sm, 8px);
+    font-size: 12px;
+    color: var(--fg);
+    line-height: 1.4;
+}
+
+.mcp-subscription-note svg {
+    color: #10b981;
+    flex-shrink: 0;
+}
+
+.mcp-subscription-note b {
+    color: #059669;
+}
+
+.mcp-section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.mcp-status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--fg);
+    font-weight: 500;
+}
+
+.mcp-mode-container {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mcp-owner-badge {
+    font-size: 10px;
+    color: var(--warning-dark);
+    font-weight: 600;
+    background: var(--warning-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.mcp-mode-pills {
+    display: flex;
+    gap: 8px;
+    background: var(--hover);
+    padding: 4px;
+    border-radius: var(--btn-r);
+    border: 1px solid var(--border);
+}
+
+.mcp-section-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mcp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md, 12px);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+.mcp-callout {
+    background: var(--warning-bg-subtle);
+    border: 1px solid var(--warning-border);
+    border-radius: var(--r-sm, 8px);
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--fg);
+    line-height: 1.4;
+}
+
+.mcp-callout-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--warning-dark);
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.mcp-prompt-snippet-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    background: rgba(0,0,0,0.04);
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+
+.mcp-prompt-snippet {
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    color: var(--fg);
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mcp-compact-btn {
+    height: 36px !important;
+    padding: 0 12px !important;
+    font-size: 12px !important;
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+.mcp-setup-box {
+    background: var(--hover);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm, 8px);
+    padding: 10px 12px;
+    font-size: 12px;
+}
+
+.mcp-setup-header {
+    margin-bottom: 6px;
+}
+
+.mcp-setup-title {
+    font-weight: 600;
+    color: var(--fg);
+}
+
+.mcp-setup-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.mcp-tiny-btn {
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 0 10px !important;
+    font-size: 11px !important;
+}
+
+.mcp-setup-desc {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.mcp-local-url {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fg);
+    margin-top: 2px;
+}
+
+.mcp-local-callout {
+    color: var(--muted);
+    background: rgba(0, 0, 0, 0.03);
+    border-color: var(--border);
+}
+
+.mcp-local-cmd {
+    margin: 6px 0 0;
+    background: var(--hover);
+    padding: 6px 8px;
+    border-radius: 4px;
+    color: var(--fg);
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+}
+
+.mcp-json-pre {
+    margin: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 8px;
+    border-radius: 6px;
+    font-family: var(--font-mono, monospace);
+    font-size: 10.5px;
+    color: var(--fg);
+    overflow-x: auto;
+}

@@ -1,0 +1,62 @@
+<!-- Zoho WorkDrive In-App File Browser Modal -->
+<div id="modal-zoho-picker" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal modal-md privacy-modal-card">
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <div class="modal-icon-badge">
+            <img src="/assets/zoho_logo.png" alt="Zoho WorkDrive" class="zoho-modal-icon" />
+          </div>
+          <h3 class="modal-title">Zoho WorkDrive</h3>
+        </div>
+        <button id="btn-close-zoho-picker" class="icon-btn sm" title="Close (Escape)" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-subtitle">Browse and select 3D models from your Zoho WorkDrive.</p>
+      <div class="zoho-notice-callout">
+        <b>Sharing policy:</b> Models in <b>Private Space</b> cannot be shared with collaborators. Use <b>Team Folders</b> if you plan to share projects.
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <div id="zoho-auth-gate" class="zoho-auth-gate-content">
+        <p class="zoho-auth-desc">Sign in to your Zoho account to access your WorkDrive folders and 3D files.</p>
+        
+        <div class="zoho-region-row">
+          <label for="select-zoho-region" class="zoho-region-label">Account Region:</label>
+          <select id="select-zoho-region" class="url-input zoho-region-select">
+            <option value="in">India (.in)</option>
+            <option value="com">US / Global (.com)</option>
+            <option value="eu">Europe (.eu)</option>
+            <option value="com.au">Australia (.com.au)</option>
+            <option value="jp">Japan (.jp)</option>
+            <option value="ca">Canada (.ca)</option>
+          </select>
+        </div>
+
+        <button class="pill-btn primary zoho-login-btn" id="btn-zoho-login">
+          <img src="/assets/zoho_logo.png" alt="Zoho" class="zoho-btn-icon" />
+          <span>Connect Zoho WorkDrive</span>
+        </button>
+      </div>
+
+      <div id="zoho-browser-content" class="zoho-browser-container hidden">
+        <div class="zoho-browser-path" id="zoho-current-path">📁 My WorkDrive /</div>
+        <div class="zoho-file-list" id="zoho-file-list">
+          <div class="zoho-empty-msg">Loading files…</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer zoho-modal-footer">
+      <div class="zoho-footer-status-group">
+        <span id="zoho-account-status" class="zoho-account-status-text">Not connected</span>
+        <button class="pill-btn secondary hidden zoho-logout-btn" id="btn-zoho-logout">Disconnect</button>
+      </div>
+      <button class="pill-btn secondary" id="btn-cancel-zoho-picker">Close</button>
+    </div>
+  </div>
+</div>

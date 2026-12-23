@@ -1,0 +1,79 @@
+/* First-Person Walk Mode HUD Pill */
+.fps-hint-pill {
+    position: fixed;
+    top: calc(var(--header-h, 56px) + 16px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-toolbar, 200);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    backdrop-filter: var(--blur-lg);
+    -webkit-backdrop-filter: var(--blur-lg);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--fg);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.fps-hint-pill.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(-10px);
+}
+
+.fps-hint-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    box-shadow: var(--shadow-md);
+    background: rgba(0, 0, 0, 0.08);
+    color: #18181b;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.fps-hint-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--fg);
+    font-weight: 450;
+}
+
+.fps-hint-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--hover);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    color: var(--fg);
+    line-height: 1.2;
+}
+
+.fps-hint-sep {
+    color: var(--muted);
+    opacity: 0.5;
+}
+
+@media (max-width: 600px) {
+    .fps-hint-pill {
+        padding: 5px 10px;
+        font-size: 11px;
+        gap: 6px;
+    }
+}

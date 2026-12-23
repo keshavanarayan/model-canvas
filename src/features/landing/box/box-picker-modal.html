@@ -1,0 +1,48 @@
+<!-- Box Cloud Model Loader Modal -->
+<div id="modal-box-picker" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="box-modal-title">
+  <div class="modal modal-md privacy-modal-card">
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <div class="modal-icon-badge">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+          </div>
+          <h3 class="modal-title" id="box-modal-title">Box</h3>
+        </div>
+        <button id="btn-close-box-picker" class="icon-btn sm" title="Close (Escape)" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-subtitle">Load and review 3D models directly from Box.</p>
+      <div class="sharepoint-notice-callout">
+        <b>Shared Link:</b> Paste a Box direct download or shared link (e.g. <code>https://app.box.com/shared/static/...</code> or <code>https://app.box.com/s/...</code>).
+      </div>
+    </div>
+
+    <div class="modal-body modal-body-stack">
+      <div class="sharepoint-field-group">
+        <label for="input-box-url" class="sharepoint-field-label">Box Link:</label>
+        <input type="text" id="input-box-url" placeholder="https://app.box.com/shared/static/..." class="url-input" />
+      </div>
+
+      <div class="sharepoint-field-group">
+        <label for="input-box-name" class="sharepoint-field-label">Project Name (optional):</label>
+        <input type="text" id="input-box-name" placeholder="Project Name (e.g. Building.3dm)" class="url-input" />
+      </div>
+
+      <div class="sharepoint-actions-row">
+        <button class="pill-btn primary" id="btn-submit-box-load">Open Model</button>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="pill-btn secondary" id="btn-cancel-box-picker">Close</button>
+    </div>
+  </div>
+</div>

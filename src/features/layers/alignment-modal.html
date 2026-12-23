@@ -1,0 +1,236 @@
+<div id="model-alignment-overlay" class="hidden">
+  <div class="modal alignment-modal" role="dialog" aria-labelledby="alignment-modal-title">
+    
+    <!-- Modal Header -->
+    <div class="modal-header align-modal-header">
+      <div class="modal-header-row align-header-top">
+        <div class="align-title-group">
+          <div class="align-icon-badge">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/>
+            </svg>
+          </div>
+          <div>
+            <h2 id="alignment-modal-title" class="modal-title align-heading">Model Alignment</h2>
+            <div class="align-subtitle-row">
+              <span class="align-badge-label">MOVING</span>
+              <span id="alignment-modal-model-name" class="align-model-name">Adjust position & rotation</span>
+            </div>
+          </div>
+        </div>
+        <button id="btn-close-alignment-modal" class="icon-btn sm align-close-btn" title="Close (Escape)" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Segmented Tab Navigation -->
+      <div class="align-tabs-nav">
+        <button id="btn-align-tab-gizmo" class="align-tab-btn active" type="button">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path>
+          </svg>
+          <span>Gizmo & Offsets</span>
+        </button>
+        <button id="btn-align-tab-3pt" class="align-tab-btn" type="button">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 22 19 2 19 12 2"></polygon>
+          </svg>
+          <span>3-Point Alignment</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body align-modal-body">
+      <!-- TAB 1: GIZMO & OFFSETS -->
+      <div id="align-tab-content-gizmo" class="align-tab-content">
+        
+        <!-- Gizmo Controls Card -->
+        <div class="align-card-section">
+          <div class="align-card-section-header">
+            <span class="align-section-title">3D Gizmo Controls</span>
+            <span id="align-gizmo-status" class="align-status-tag">Active in Viewer</span>
+          </div>
+
+          <div class="align-toolbar-row">
+            <div class="align-gizmo-mode-group">
+              <button id="btn-gizmo-mode-translate" class="pill-btn primary sm align-gizmo-btn active" type="button" title="Translate (Move axes)">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/>
+                </svg>
+                <span>Move</span>
+              </button>
+              <button id="btn-gizmo-mode-rotate" class="pill-btn secondary sm align-gizmo-btn" type="button" title="Rotate (Yaw & Tilt arcs)">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                </svg>
+                <span>Rotate</span>
+              </button>
+            </div>
+            <button id="btn-gizmo-toggle-vis" class="pill-btn secondary sm align-gizmo-btn align-toggle-vis-btn" type="button" title="Toggle Gizmo in 3D Scene">
+              <span id="align-gizmo-vis-text">Hide Gizmo</span>
+            </button>
+          </div>
+
+          <div class="align-pivot-row">
+            <span class="align-pivot-label">Pivot Anchor</span>
+            <div class="align-pivot-group">
+              <button id="btn-gizmo-pivot-center" class="pill-btn primary sm align-gizmo-btn active" type="button" title="Position gizmo at geometric center of model">
+                <span>Center</span>
+              </button>
+              <button id="btn-gizmo-pivot-origin" class="pill-btn secondary sm align-gizmo-btn" type="button" title="Position gizmo at model coordinate origin (0, 0, 0)">
+                <span>Origin (0,0)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Position Offset Inputs -->
+        <div class="align-card-section">
+          <div class="align-card-section-header">
+            <span class="align-section-title">Position Offset (Meters)</span>
+          </div>
+          <div class="alignment-inputs-grid">
+            <div class="alignment-input-field axis-x">
+              <span class="alignment-axis-tag tag-x">X</span>
+              <input id="align-pos-x" type="number" step="0.1" value="0" class="alignment-number-input" aria-label="X position offset in meters" />
+              <span class="alignment-unit">m</span>
+            </div>
+            <div class="alignment-input-field axis-y">
+              <span class="alignment-axis-tag tag-y">Y</span>
+              <input id="align-pos-y" type="number" step="0.1" value="0" class="alignment-number-input" aria-label="Y position offset in meters" />
+              <span class="alignment-unit">m</span>
+            </div>
+            <div class="alignment-input-field axis-z">
+              <span class="alignment-axis-tag tag-z">Z</span>
+              <input id="align-pos-z" type="number" step="0.1" value="0" class="alignment-number-input" aria-label="Z position offset in meters" />
+              <span class="alignment-unit">m</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rotation Offset Inputs -->
+        <div class="align-card-section">
+          <div class="align-card-section-header">
+            <span class="align-section-title">Rotation Offset (Degrees)</span>
+          </div>
+          <div class="alignment-inputs-grid">
+            <div class="alignment-input-field axis-z">
+              <span class="alignment-axis-tag tag-z">RZ</span>
+              <input id="align-rot-z" type="number" step="1" value="0" class="alignment-number-input" aria-label="Z rotation offset in degrees" />
+              <span class="alignment-unit">°</span>
+            </div>
+            <div class="alignment-input-field axis-x">
+              <span class="alignment-axis-tag tag-x">RX</span>
+              <input id="align-rot-x" type="number" step="1" value="0" class="alignment-number-input" aria-label="X rotation offset in degrees" />
+              <span class="alignment-unit">°</span>
+            </div>
+            <div class="alignment-input-field axis-y">
+              <span class="alignment-axis-tag tag-y">RY</span>
+              <input id="align-rot-y" type="number" step="1" value="0" class="alignment-number-input" aria-label="Y rotation offset in degrees" />
+              <span class="alignment-unit">°</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scale & Overlay Opacity -->
+        <div class="align-card-section">
+          <div class="align-card-section-header">
+            <span class="align-section-title">Scale & Overlay Opacity</span>
+          </div>
+          <div class="alignment-inputs-grid">
+            <div class="alignment-input-field">
+              <span class="alignment-axis-tag">S</span>
+              <input id="align-scale" type="number" step="0.01" min="0.001" value="1" class="alignment-number-input" aria-label="Uniform scale factor" />
+              <span class="alignment-unit">x</span>
+            </div>
+            <div class="alignment-input-field">
+              <span class="alignment-axis-tag">α</span>
+              <input id="align-opacity" type="range" min="10" max="100" step="5" value="100" class="alignment-number-input" aria-label="Overlay opacity percent" />
+              <span id="align-opacity-value" class="alignment-unit">100%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: 3-POINT PRECISION ALIGNMENT -->
+      <div id="align-tab-content-3pt" class="align-tab-content hidden">
+        <!-- Step Progress Indicator -->
+        <div class="align-3pt-steps">
+          <div id="align-step-source" class="align-step-badge active">
+            <span class="step-num">1</span>
+            <span class="step-text">Linked Model Points (0/3)</span>
+          </div>
+          <div class="step-arrow">→</div>
+          <div id="align-step-target" class="align-step-badge">
+            <span class="step-num">2</span>
+            <span class="step-text">Parent Model Points (0/3)</span>
+          </div>
+        </div>
+
+        <!-- Instruction Banner -->
+        <div id="align-instruction-banner" class="align-instruction-box">
+          <p id="align-instruction-text">Click 3 points on the <strong>Linked Model</strong>. Magnetic vertex snap is active.</p>
+        </div>
+
+        <!-- Point Chips Container -->
+        <div class="align-points-container">
+          <div class="align-points-column">
+            <div class="align-points-column-title source">
+              <span class="point-col-dot source"></span>
+              <span>Source (Linked)</span>
+            </div>
+            <div id="align-source-chips" class="align-chips-list">
+              <div class="align-point-chip empty"><span>S1: Not picked</span></div>
+              <div class="align-point-chip empty"><span>S2: Not picked</span></div>
+              <div class="align-point-chip empty"><span>S3: Not picked</span></div>
+            </div>
+          </div>
+
+          <div class="align-points-column">
+            <div class="align-points-column-title target">
+              <span class="point-col-dot target"></span>
+              <span>Target (Parent)</span>
+            </div>
+            <div id="align-target-chips" class="align-chips-list">
+              <div class="align-point-chip empty"><span>T1: Not picked</span></div>
+              <div class="align-point-chip empty"><span>T2: Not picked</span></div>
+              <div class="align-point-chip empty"><span>T3: Not picked</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Point Picking Controls Toolbar -->
+        <div class="align-picking-toolbar">
+          <button id="btn-toggle-point-picking" class="pill-btn primary sm" type="button">
+            <span id="picking-btn-text">Start Picking</span>
+          </button>
+          <button id="btn-undo-point" class="pill-btn secondary sm" type="button" title="Undo last picked point">Undo</button>
+          <button id="btn-clear-points" class="pill-btn secondary sm" type="button" title="Clear all points">Clear</button>
+        </div>
+
+        <!-- Alignment Result Card -->
+        <div id="align-result-card" class="align-result-card hidden">
+          <div class="align-result-info">
+            <span class="align-result-title">Alignment Solved</span>
+            <span id="align-residual-rmse" class="align-residual-value">RMSE: 0.000 m</span>
+          </div>
+          <button id="btn-apply-3pt-alignment" class="pill-btn primary sm" type="button">
+            Apply Alignment
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer modal-footer-equal align-modal-footer">
+      <button id="btn-reset-alignment" class="pill-btn secondary" type="button">Reset</button>
+      <button id="btn-done-alignment" class="pill-btn primary" type="button">Done</button>
+    </div>
+
+  </div>
+</div>

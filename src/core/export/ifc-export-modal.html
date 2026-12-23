@@ -1,0 +1,84 @@
+<div id="modal-ifc-export-overlay" class="overlay ifc-export-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ifc-export-modal-title">
+  <div class="modal modal-lg ifc-export-modal-card">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <div class="modal-icon-badge warning">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <path d="M9 15l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 id="ifc-export-modal-title" class="modal-title">IFC4 Export Setup</h2>
+            <p id="ifc-export-modal-subtitle" class="modal-subtitle">Map each layer to an IFC4 category before exporting.</p>
+          </div>
+        </div>
+        <button id="btn-close-ifc-export" class="icon-btn sm" type="button" title="Close (Escape)" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body ifc-export-modal-body">
+      <!-- Section 1: Layer-to-Category Mapping -->
+      <section class="ifc-export-section">
+        <div class="ifc-export-section-header">
+          <div class="ifc-export-section-title-row">
+            <h3 class="ifc-export-section-title">Layer to Category Mapping</h3>
+            <span id="ifc-export-layer-count" class="ifc-export-count-badge">0 layers</span>
+          </div>
+          <button id="btn-ifc-export-automap" class="ifc-export-ghost-btn" type="button" title="Reset categories using layer name detection">
+            Auto-Map
+          </button>
+        </div>
+
+        <div class="ifc-export-search-box">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="ifc-export-layer-search" placeholder="Filter layers..." autocomplete="off" />
+        </div>
+
+        <div id="ifc-export-layer-list" class="ifc-export-layer-list" role="group" aria-label="Layer to IFC Category Mapping">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Section 2: Building Levels (Hidden when levels are already set) -->
+      <section id="ifc-export-levels-section" class="ifc-export-section hidden">
+        <div class="ifc-export-section-header">
+          <div class="ifc-export-section-title-row">
+            <h3 class="ifc-export-section-title">Building Levels</h3>
+            <span id="ifc-export-z-range" class="ifc-export-z-hint"></span>
+          </div>
+          <button id="btn-ifc-export-add-level" class="ifc-export-add-btn" type="button">
+            + Add Level
+          </button>
+        </div>
+        <p class="ifc-export-helper-text">
+          No levels are set for this model. Set building levels below so elements are stored in their matching IFC storey.
+        </p>
+
+        <div id="ifc-export-levels-list" class="ifc-export-levels-list" role="group" aria-label="Building Levels">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <div id="ifc-export-modal-error" class="modal-banner-danger hidden" role="alert"></div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer modal-footer-equal">
+      <button id="btn-ifc-export-cancel" class="pill-btn secondary" type="button">Cancel</button>
+      <button id="btn-ifc-export-confirm" class="pill-btn primary" type="button">Export IFC4</button>
+    </div>
+  </div>
+</div>

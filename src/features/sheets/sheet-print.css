@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #ffffff; }
+.sheet-print-page { page-break-after: always; break-after: page; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.sheet-print-page:last-child { page-break-after: auto; break-after: auto; }
+.sheet-print-page svg { display: block; width: 100%; height: 100%; }
+.sheet-paper-rect { fill: #ffffff; stroke: #18181b; }
+.sheet-paper-margin { fill: none; stroke: #d4d4d8; }
+.sheet-cut-path { fill: none; stroke: #111827; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: 0.95; }
+.sheet-proj-path { fill: none; stroke: #52525b; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: 0.65; }
+.sheet-proj-path.sheet-proj-accent { stroke: #b45309; stroke-opacity: 0.85; }
+.sheet-vp-frame { fill: transparent; stroke: rgba(0,0,0,0.25); }
+.sheet-vp-caption { fill: #18181b; font-weight: 600; font-family: sans-serif; }
+.sheet-vp-subcaption, .sheet-footer-label { fill: #52525b; font-family: monospace; }
+.sheet-text-item { fill: #18181b; font-family: sans-serif; }
+.sheet-text-item.is-note { fill: #b45309; }
+.sheet-schedule-title-bg { fill: #f4f4f5; stroke: #18181b; }
+.sheet-schedule-header-bg { fill: #fafafa; stroke: #d4d4d8; }
+.sheet-schedule-cell-bg { fill: transparent; stroke: #d4d4d8; }
+.sheet-schedule-title-text, .sheet-schedule-header-text, .sheet-schedule-cell-text { fill: #18181b; font-family: sans-serif; }
+.sheet-schedule-title-text { font-weight: 700; }
+.sheet-schedule-header-text { font-weight: 600; }
+.sheet-dim-line { stroke: #18181b; }
+.sheet-dim-endpoint { fill: #18181b; }
+.sheet-dim-badge-bg { fill: #18181b; stroke: #18181b; }
+.sheet-dim-badge-text { fill: #ffffff; font-family: sans-serif; font-weight: 700; }

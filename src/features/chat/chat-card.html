@@ -1,0 +1,86 @@
+<!-- Project Chat Card -->
+<div id="chat-card" class="nav-card hidden chat-card-container collapsed">
+  <div id="chat-toggle-header" class="panel-header-clickable chat-panel-header">
+    <div class="chat-header-title-wrap">
+      <div class="panel-label">Project Chat</div>
+      <span id="chat-badge-count" class="chat-badge-count hidden">0</span>
+    </div>
+    <div class="panel-header-actions chat-header-actions">
+      <button id="btn-chat-fullscreen" class="icon-toggle-btn chat-header-btn" title="Toggle Fullscreen" type="button" aria-label="Toggle Fullscreen">
+        <svg class="icon-expand" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+        </svg>
+        <svg class="icon-collapse hidden" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="chat-content" class="panel-content chat-content-panel">
+    <!-- Chat subtitle info -->
+    <div class="chat-info-bar">
+      <span class="chat-info-text">Discussion with people who have access to this project</span>
+    </div>
+
+    <!-- Scrollable Messages Stream -->
+    <div id="chat-messages-stream" class="chat-messages-stream">
+      <div id="chat-messages-list" class="chat-messages-list"></div>
+
+      <!-- Empty state hint -->
+      <div id="chat-empty-hint" class="chat-empty-hint">
+        <div class="chat-empty-icon-wrap">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+        </div>
+        <p class="chat-empty-title">No messages yet</p>
+        <p class="chat-empty-desc">Send a message below to discuss with people who have access to this project.</p>
+      </div>
+    </div>
+
+    <!-- Pending attachment preview badge -->
+    <div id="chat-pending-preview" class="chat-pending-preview hidden">
+      <div class="chat-pending-label-wrap">
+        <span class="chat-pending-tag">Attached:</span>
+        <span id="chat-pending-filename" class="chat-pending-filename">3D Camera Viewpoint</span>
+      </div>
+      <button type="button" id="btn-chat-remove-attachment" class="chat-pending-remove" title="Remove attachment">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Docked Chat Composer -->
+    <div id="chat-composer-dock" class="chat-composer-dock">
+      <div class="chat-composer-input-row">
+        <textarea id="chat-composer-input" class="chat-composer-textarea" rows="1" placeholder="Type a message... (@ to mention)"></textarea>
+      </div>
+      <div class="chat-composer-actions">
+        <div class="chat-composer-tools">
+          <input type="file" id="input-chat-file" class="hidden-input" accept="image/*,.pdf" />
+          <button id="btn-chat-attach" class="icon-btn sm chat-tool-btn" title="Attach image or file" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+            </svg>
+          </button>
+          <button id="btn-chat-camera" class="icon-btn sm chat-tool-btn" title="Attach current 3D camera viewpoint" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </button>
+        </div>
+        <button id="btn-chat-send" class="pill-btn primary sm chat-send-btn" type="button">
+          <span>Send</span>
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

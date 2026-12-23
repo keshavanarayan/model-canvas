@@ -1,0 +1,47 @@
+/* ── Rhino TextDot CSS2D Badges & Empty Layer Tag ── */
+.rhino-text-dot {
+  background: var(--card, rgba(255, 255, 255, 0.88));
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+  color: var(--fg, #18181b);
+  font-family: var(--font-sans, Inter, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 3px 8px;
+  border-radius: var(--r-sm, 8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  white-space: nowrap;
+  pointer-events: auto;
+  user-select: none;
+  cursor: default;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+.rhino-text-dot:hover {
+  border-color: var(--fg, #18181b);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.rhino-text-dot.hidden {
+  display: none !important;
+}
+
+/* Empty Layer Tag in Layers Tree */
+.layer-empty-tag {
+  font-size: 10px;
+  color: var(--muted, #71717a);
+  background: var(--hover, rgba(0, 0, 0, 0.05));
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+  font-weight: 500;
+}
+
+.layer-item.is-empty .layer-name {
+  color: var(--muted, #71717a);
+}

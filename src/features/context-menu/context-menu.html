@@ -1,0 +1,171 @@
+<div id="app-context-menu" class="app-context-menu hidden">
+  <div class="context-menu-header">Prevue Quick Actions</div>
+
+  <div class="context-menu-section">
+    <button class="context-menu-item" data-action="zoom-extents" title="Zoom to fit all model geometry">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M15 3h6v6"></path>
+        <path d="M9 21H3v-6"></path>
+        <path d="M21 3l-7 7"></path>
+        <path d="M3 21l7-7"></path>
+      </svg>
+      <span class="context-menu-label">Zoom Extents</span>
+      <span class="context-menu-shortcut">Z</span>
+    </button>
+    <button class="context-menu-item" data-action="focus-selected" id="ctx-action-focus" title="Focus camera on selected object">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M3 12h3m12 0h3M12 3v3m0 12v3"></path>
+      </svg>
+      <span class="context-menu-label">Focus Selected</span>
+      <span class="context-menu-shortcut">F</span>
+    </button>
+  </div>
+
+  <div class="context-menu-divider"></div>
+
+  <div class="context-menu-section">
+    <div class="context-menu-group-title">Viewport Layout</div>
+    <button class="context-menu-item" data-action="layout-1">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+      </svg>
+      <span class="context-menu-label">Single Viewport</span>
+      <span class="context-menu-check" id="ctx-check-layout-1">✓</span>
+    </button>
+    <button class="context-menu-item" data-action="layout-2">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+        <line x1="12" y1="3" x2="12" y2="21"></line>
+      </svg>
+      <span class="context-menu-label">2 Viewports (Split)</span>
+      <span class="context-menu-check hidden" id="ctx-check-layout-2">✓</span>
+    </button>
+    <button class="context-menu-item" data-action="layout-4">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+        <line x1="12" y1="3" x2="12" y2="21"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+      </svg>
+      <span class="context-menu-label">4 Viewports (Quad)</span>
+      <span class="context-menu-check hidden" id="ctx-check-layout-4">✓</span>
+    </button>
+  </div>
+
+  <div class="context-menu-divider"></div>
+
+  <div class="context-menu-section">
+    <div class="context-menu-group-title">Camera Mode</div>
+    <button class="context-menu-item" data-action="camera-persp">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+      </svg>
+      <span class="context-menu-label">Perspective</span>
+      <span class="context-menu-shortcut">P</span>
+    </button>
+    <button class="context-menu-item" data-action="camera-ortho">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+      </svg>
+      <span class="context-menu-label">Parallel</span>
+    </button>
+    <button class="context-menu-item" data-action="camera-fps">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="7" r="4"></circle>
+        <path d="M5.5 21v-4a6.5 6.5 0 0 1 13 0v4"></path>
+      </svg>
+      <span class="context-menu-label">First-Person Walk</span>
+    </button>
+  </div>
+
+  <div class="context-menu-divider"></div>
+
+  <div class="context-menu-section">
+    <div class="context-menu-group-title">Display Modes</div>
+    <button class="context-menu-item" data-action="mode-textured">
+      <span class="context-menu-label">Textured</span>
+    </button>
+    <button class="context-menu-item" data-action="mode-colors">
+      <span class="context-menu-label">Colors Only</span>
+    </button>
+    <button class="context-menu-item" data-action="mode-arctic">
+      <span class="context-menu-label">Arctic</span>
+    </button>
+    <button class="context-menu-item" data-action="mode-xray">
+      <span class="context-menu-label">X-Ray</span>
+    </button>
+  </div>
+
+  <div class="context-menu-divider"></div>
+
+  <div class="context-menu-section">
+    <div class="context-menu-group-title">Geometry Tools</div>
+    <button class="context-menu-item" data-action="isolate-selected" id="ctx-action-isolate">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polygon points="12 8 8 12 12 16 16 12 12 8"></polygon>
+      </svg>
+      <span class="context-menu-label">Isolate Selected</span>
+    </button>
+    <button class="context-menu-item" data-action="hide-selected" id="ctx-action-hide">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+        <line x1="1" y1="1" x2="23" y2="23"></line>
+      </svg>
+      <span class="context-menu-label">Hide Selected</span>
+    </button>
+    <button class="context-menu-item" data-action="show-all">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+      <span class="context-menu-label">Show All Objects</span>
+    </button>
+    <button class="context-menu-item" data-action="deselect-all">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+      <span class="context-menu-label">Deselect All</span>
+      <span class="context-menu-shortcut">Esc</span>
+    </button>
+    <button class="context-menu-item" data-action="export-ifc" id="ctx-action-export-ifc" title="Export geometry to standard IFC4 format">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      <span class="context-menu-label" id="ctx-label-export-ifc">Export to IFC4 (.ifc)</span>
+    </button>
+  </div>
+
+  <div class="context-menu-divider"></div>
+
+  <div class="context-menu-section">
+    <button class="context-menu-item" data-action="toggle-section">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+      </svg>
+      <span class="context-menu-label">Section Box</span>
+      <span class="context-menu-shortcut">C</span>
+    </button>
+    <button class="context-menu-item" data-action="toggle-measure">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 12H2"></path>
+        <path d="M6 8v8"></path>
+        <path d="M10 10v4"></path>
+        <path d="M14 10v4"></path>
+        <path d="M18 8v8"></path>
+      </svg>
+      <span class="context-menu-label">Measure</span>
+      <span class="context-menu-shortcut">M</span>
+    </button>
+    <button class="context-menu-item" data-action="open-sun">
+      <svg class="context-menu-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <span class="context-menu-label">Sun Settings…</span>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,206 @@
+<!-- Prevue CAD Plugins & Extensions Modal -->
+<div id="modal-plugins" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="plugins-modal-title">
+  <div class="modal plugins-modal modal-lg">
+    <div class="modal-header">
+      <div class="plugins-header-row">
+        <div class="plugins-icon-badge">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <div class="plugins-title-group">
+          <h3 class="modal-title" id="plugins-modal-title">CAD Plugins &amp; Extensions</h3>
+          <p class="modal-subtitle">Download packaged integrations for desktop CAD software and browsers</p>
+        </div>
+      </div>
+      <button class="icon-btn modal-close-btn" id="btn-close-plugins" title="Close (Escape)" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body plugins-modal-body">
+      <div class="plugins-grid">
+
+        <!-- Card 1: McNeel Rhino -->
+        <div class="plugin-card">
+          <div class="plugin-card-header">
+            <div class="plugin-card-top">
+              <div class="plugin-brand-avatar rhino">
+                <img src="/assets/rhinoceros-3d-logo-png_seeklogo-282934 - Copy.png" alt="McNeel Rhino" class="plugin-brand-logo" />
+              </div>
+              <div class="plugin-header-meta">
+                <div class="plugin-badge-row">
+                  <span class="plugin-app-tag rhino">Rhino</span>
+                  <span class="plugin-version-tag">v1.0.0</span>
+                </div>
+                <h4 class="plugin-card-title">McNeel Rhino</h4>
+              </div>
+            </div>
+            <p class="plugin-card-desc">Sync 3D review comments, text dots, and camera viewpoints directly inside Rhino 7 &amp; 8.</p>
+          </div>
+          <div class="plugin-card-actions">
+            <a href="/downloads/PrevueSync.yak" download="PrevueSync.yak" class="pill-btn primary plugin-dl-btn" title="Download Rhino Package (.yak)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download .yak</span>
+            </a>
+          </div>
+          <div class="plugin-card-guide">
+            <span class="guide-step"><b>Install:</b> Double-click .yak to install in Rhino 7 &amp; 8, or drag into viewport.</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Trimble SketchUp -->
+        <div class="plugin-card">
+          <div class="plugin-card-header">
+            <div class="plugin-card-top">
+              <div class="plugin-brand-avatar sketchup">
+                <img src="/assets/SketchUp-Logo - Copy.png" alt="Trimble SketchUp" class="plugin-brand-logo" />
+              </div>
+              <div class="plugin-header-meta">
+                <div class="plugin-badge-row">
+                  <span class="plugin-app-tag sketchup">SketchUp</span>
+                  <span class="plugin-version-tag">v1.0.0</span>
+                </div>
+                <h4 class="plugin-card-title">Trimble SketchUp</h4>
+              </div>
+            </div>
+            <p class="plugin-card-desc">Inject 3D review pins, leader annotations, and tag groups into SketchUp 2021–2024+.</p>
+          </div>
+          <div class="plugin-card-actions">
+            <a href="/downloads/PrevueSync_SketchUp.rbz" download="PrevueSync_SketchUp.rbz" class="pill-btn primary plugin-dl-btn" title="Download SketchUp Extension (.rbz)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download .rbz</span>
+            </a>
+          </div>
+          <div class="plugin-card-guide">
+            <span class="guide-step"><b>Install:</b> Extensions &gt; Extension Manager &gt; Install Extension.</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Autodesk Revit -->
+        <div class="plugin-card">
+          <div class="plugin-card-header">
+            <div class="plugin-card-top">
+              <div class="plugin-brand-avatar revit">
+                <img src="/assets/revit.svg" alt="Autodesk Revit" class="plugin-brand-logo" />
+              </div>
+              <div class="plugin-header-meta">
+                <div class="plugin-badge-row">
+                  <span class="plugin-app-tag revit">Revit</span>
+                  <span class="plugin-version-tag">v1.0.0</span>
+                </div>
+                <h4 class="plugin-card-title">Autodesk Revit</h4>
+              </div>
+            </div>
+            <p class="plugin-card-desc">Automated IFC4 exports, direct cloud push, and in-ribbon review pin camera teleportation via pyRevit.</p>
+          </div>
+          <div class="plugin-card-actions">
+            <a href="/downloads/PrevueSync_Revit.zip" download="PrevueSync_Revit.zip" class="pill-btn primary plugin-dl-btn" title="Download pyRevit Extension Package (.zip)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download .zip</span>
+            </a>
+          </div>
+          <div class="plugin-card-guide">
+            <span class="guide-step"><b>Install:</b> Unzip and run install_revit.bat, then reload pyRevit.</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Autodesk Navisworks -->
+        <div class="plugin-card">
+          <div class="plugin-card-header">
+            <div class="plugin-card-top">
+              <div class="plugin-brand-avatar navisworks">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+              <div class="plugin-header-meta">
+                <div class="plugin-badge-row">
+                  <span class="plugin-app-tag navisworks">Navisworks</span>
+                  <span class="plugin-version-tag">v1.0.0</span>
+                </div>
+                <h4 class="plugin-card-title">Autodesk Navisworks</h4>
+              </div>
+            </div>
+            <p class="plugin-card-desc">Sync 3D review comments, teleport cameras, and export Clash Detective tests directly to BCF 2.1.</p>
+          </div>
+          <div class="plugin-card-actions">
+            <a href="/downloads/PrevueSync_Navisworks.zip" download="PrevueSync_Navisworks.zip" class="pill-btn primary plugin-dl-btn" title="Download Navisworks Plugin Package (.zip)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download .zip</span>
+            </a>
+          </div>
+          <div class="plugin-card-guide">
+            <span class="guide-step"><b>Install:</b> Unzip and run install_navisworks.bat (Navisworks 2021–2026).</span>
+          </div>
+        </div>
+
+        <!-- Card 5: Google Chrome -->
+        <div class="plugin-card">
+          <div class="plugin-card-header">
+            <div class="plugin-card-top">
+              <div class="plugin-brand-avatar chrome">
+                <img src="/assets/chrome.svg" alt="Chrome Extension" class="plugin-brand-logo" />
+              </div>
+              <div class="plugin-header-meta">
+                <div class="plugin-badge-row">
+                  <span class="plugin-app-tag chrome">Browser</span>
+                  <span class="plugin-version-tag">v1.0.0</span>
+                </div>
+                <h4 class="plugin-card-title">Chrome Extension</h4>
+              </div>
+            </div>
+            <p class="plugin-card-desc">Open 3D CAD files directly from cloud storage and web URLs in the Prevue Review Suite.</p>
+          </div>
+          <div class="plugin-card-actions">
+            <a href="/downloads/PrevueSync_Chrome.zip" download="PrevueSync_Chrome.zip" class="pill-btn primary plugin-dl-btn" title="Download Chrome Extension (.zip)">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download .zip</span>
+            </a>
+          </div>
+          <div class="plugin-card-guide">
+            <span class="guide-step"><b>Install:</b> chrome://extensions &gt; Developer mode &gt; Load unpacked.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="modal-footer plugins-modal-footer">
+      <div class="plugins-footer-info">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>All extensions connect securely to your Prevue Cloud account.</span>
+      </div>
+      <button type="button" class="pill-btn secondary" id="btn-plugins-close-footer">Close</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,240 @@
+<!-- Unified Project Access Modal -->
+<div id="modal-project-access" class="overlay hidden">
+  <div class="modal modal-md">
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <h3 class="modal-title" id="access-modal-title">Share Project</h3>
+          <button id="btn-open-edit-url" class="icon-btn sm hidden" title="Edit Source URL">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+          </button>
+        </div>
+        <button id="btn-close-access-corner" class="icon-btn sm" title="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-subtitle" id="access-modal-subtitle">Share with collaborators. Only invited emails can access this project.</p>
+    </div>
+
+    <div class="modal-body modal-body-stack">
+      <!-- ── Linked Models Indicator (Federated Session) ── -->
+      <div id="share-linked-indicator" class="share-linked-indicator hidden">
+        <div class="share-linked-badge-icon">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+        </div>
+        <div class="share-linked-info">
+          <span class="share-linked-label">Federated Session Included</span>
+          <p id="share-linked-names-text" class="share-linked-text">Includes 0 linked models</p>
+        </div>
+      </div>
+
+      <!-- ── Section 1: Collaborator Link (Private) ── -->
+      <div id="share-collaborator-section" class="modal-form-group">
+        <div class="share-section-header">
+          <label class="panel-label">Collaborator Link (Sign-In Required)</label>
+          <span class="share-badge-pill">Private</span>
+        </div>
+        <div class="modal-form-row">
+          <input
+            type="text"
+            id="share-project-url-input"
+            class="url-input share-url-input"
+            readonly
+          />
+          <button class="icon-btn share-url-copy-btn" id="btn-copy-share-url" title="Copy Private Link" aria-label="Copy Private Link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+        <p class="share-lock-note">
+          <svg class="share-lock-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Requires Google sign-in. Only invited collaborators listed below can access with comment permissions.
+        </p>
+      </div>
+
+      <!-- ── Section 2: Public Share Link (Anyone with Link) ── -->
+      <div id="share-public-section" class="modal-form-group">
+        <div class="share-section-header">
+          <label class="panel-label">Public Link (Anyone with Link)</label>
+          <button type="button" id="btn-toggle-public-share" class="pill-btn secondary sm share-toggle-pill">
+            Enable Public Link
+          </button>
+        </div>
+
+        <div id="share-public-active-block" class="modal-body-stack hidden">
+          <div class="modal-form-row">
+            <input
+              type="text"
+              id="share-public-url-input"
+              class="url-input share-url-input"
+              readonly
+            />
+            <button class="icon-btn share-url-copy-btn" id="btn-copy-public-url" title="Copy Public Link" aria-label="Copy Public Link">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+            <button type="button" id="btn-regen-public-token" class="icon-btn share-url-copy-btn" title="Regenerate Public Link" aria-label="Regenerate Public Link">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+              </svg>
+            </button>
+          </div>
+          <p class="share-lock-note">
+            Anyone with this link can view this model directly without signing in (read-only mode).
+          </p>
+
+          <!-- Public Embed Link -->
+          <label class="panel-label share-sub-label">Embed Link (Viewer UI Disabled)</label>
+          <div class="modal-form-row">
+            <input
+              type="text"
+              id="share-embed-url-input"
+              class="url-input share-url-input"
+              readonly
+            />
+            <button class="icon-btn share-url-copy-btn" id="btn-copy-embed-url" title="Copy Embed Link" aria-label="Copy Embed Link">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+            <button class="pill-btn secondary" id="btn-copy-embed-iframe" title="Copy <iframe> HTML Code" aria-label="Copy <iframe> HTML Code">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              HTML &lt;/&gt;
+            </button>
+          </div>
+          <p class="share-lock-note">
+            Embed this model in an iframe or web page. Viewer controls are disabled for clean display.
+          </p>
+        </div>
+
+        <div id="share-public-disabled-block" class="share-disabled-notice">
+          <p class="share-lock-note">
+            Public link is disabled. Non-invited users cannot open this model.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── Section 2: Invite by Email ── -->
+      <div id="share-invite-section" class="modal-form-group">
+        <label class="panel-label">Invite by Email</label>
+        <textarea
+          id="share-emails-input"
+          class="url-input share-invite-textarea"
+          placeholder="colleague@firm.com, engineer@studio.com"
+        ></textarea>
+        <div class="modal-form-row">
+          <button class="pill-btn primary btn-full-width" id="btn-submit-share">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <line x1="19" y1="8" x2="19" y2="14"></line>
+              <line x1="22" y1="11" x2="16" y2="11"></line>
+            </svg>
+            Add to Access List
+          </button>
+          <button class="pill-btn secondary" id="btn-email-share-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            Send Invite
+          </button>
+        </div>
+      </div>
+
+
+      <!-- ── Divider ── -->
+      <div class="modal-section-divider"></div>
+
+      <!-- ── Section 4: Authorized Collaborators ── -->
+      <div class="modal-form-group">
+        <label class="panel-label">Authorized Collaborators</label>
+        <div id="access-list" class="access-list-container"></div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="pill-btn secondary btn-full-width" id="btn-close-access">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Zoho WorkDrive Share Guidance Modal -->
+<div id="modal-zoho-share-guide" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal modal-md">
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <div class="modal-icon-badge">
+            <img src="/assets/zoho_logo.png" alt="Zoho" class="zoho-guide-logo" />
+          </div>
+          <h3 class="modal-title">Zoho WorkDrive Sharing Policy</h3>
+        </div>
+        <button id="btn-close-zoho-guide" class="icon-btn sm" title="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-subtitle">Models in your personal "My WorkDrive" space cannot be shared directly via API.</p>
+    </div>
+
+    <div class="modal-body modal-body-stack">
+      <div class="zoho-guide-banner">
+        <b>Why is this needed?</b>
+        <p class="zoho-guide-subtext">
+          Zoho security rules restrict automated sharing on personal files. Choose one of the options below to collaborate:
+        </p>
+      </div>
+
+      <div class="zoho-guide-options">
+        <div class="zoho-guide-card">
+          <div class="zoho-guide-card-header">
+            <span class="zoho-guide-option-title">Option 1: Use a Zoho Team Folder</span>
+            <span class="zoho-guide-recommended-badge">Recommended</span>
+          </div>
+          <p class="zoho-guide-desc">
+            In Zoho WorkDrive, move or copy this file into a <b>Team Folder</b>. Then select the file from that Team Folder in Prevue. Team Folders support automated collaborator permissions.
+          </p>
+        </div>
+
+        <div class="zoho-guide-card">
+          <span class="zoho-guide-option-title">Option 2: Generate External Link in Zoho</span>
+          <p class="zoho-guide-desc">
+            In Zoho WorkDrive: Right-click file &rarr; <b>Share</b> &rarr; <b>New External Link</b> &rarr; check <b>Allow Download</b> &rarr; copy the link and update this project's URL.
+          </p>
+        </div>
+
+        <div class="zoho-guide-card">
+          <span class="zoho-guide-option-title">Option 3: Use Google Drive</span>
+          <p class="zoho-guide-desc">
+            Google Drive personal accounts allow full automated link sharing and collaborator permissions with zero tier restrictions.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="pill-btn secondary btn-full-width" id="btn-close-zoho-guide-footer">Close</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,418 @@
+/* ── MULTIPLE VIEWPORTS STYLES ── */
+
+.viewport-grid-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  display: grid;
+  transition: opacity 0.2s ease;
+}
+
+/* Layout 1: Single Viewport (Overlay hidden unless a viewport is maximized) */
+.viewport-grid-overlay.layout-1:not(.is-maximized) {
+  display: none !important;
+}
+
+.viewport-grid-overlay.layout-1.is-maximized {
+  display: block !important;
+}
+
+.viewport-grid-overlay.layout-1.is-maximized .viewport-pane:not(.maximized) {
+  display: none !important;
+}
+
+.viewport-grid-overlay.layout-1.is-maximized .viewport-pane.maximized {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.viewport-grid-overlay.layout-1.is-maximized .viewport-pane.maximized .viewport-header {
+  top: calc(var(--header-h, 56px) + 20px) !important;
+}
+
+.viewport-grid-overlay.layout-1.is-maximized .viewport-splitter-v,
+.viewport-grid-overlay.layout-1.is-maximized .viewport-splitter-h,
+.viewport-grid-overlay.layout-1.is-maximized .viewport-splitter-intersection {
+  display: none !important;
+}
+
+/* Layout 2: Split Viewports (Top on Left, Perspective on Right) */
+.viewport-grid-overlay.layout-2 {
+  display: grid;
+  grid-template-columns: var(--viewport-split-x, 50%) calc(100% - var(--viewport-split-x, 50%));
+  grid-template-rows: 1fr;
+}
+
+.viewport-grid-overlay.layout-2 #viewport-pane-front,
+.viewport-grid-overlay.layout-2 #viewport-pane-right,
+.viewport-grid-overlay.layout-2 .viewport-splitter-h,
+.viewport-grid-overlay.layout-2 .viewport-splitter-intersection {
+  display: none !important;
+}
+
+/* Layout 4: Quad Viewports (Top, Perspective, Front, Right) */
+.viewport-grid-overlay.layout-4 {
+  display: grid;
+  grid-template-columns: var(--viewport-split-x, 50%) calc(100% - var(--viewport-split-x, 50%));
+  grid-template-rows: var(--viewport-split-y, 50%) calc(100% - var(--viewport-split-y, 50%));
+}
+
+/* Viewport Pane */
+.viewport-pane {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+  pointer-events: none;
+  transition: border-color 0.2s ease;
+}
+
+.viewport-pane.active {
+  background: transparent !important;
+  border-color: rgba(0, 0, 0, 0.22) !important;
+}
+
+/* Viewport Header Bar */
+.viewport-header {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  pointer-events: auto;
+  user-select: none;
+  cursor: default;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  z-index: 20;
+}
+
+/* Position headers close to the division line */
+/* Left-column panes (Top in 2-split / Top & Front in 4-quad) sit near the right edge of their pane */
+#viewport-pane-top .viewport-header,
+#viewport-pane-front .viewport-header {
+  right: 20px;
+  left: auto;
+  transform: none;
+}
+
+/* Right-column panes (Perspective in 2-split / Perspective & Right in 4-quad) sit near the left edge of their pane */
+#viewport-pane-perspective .viewport-header,
+#viewport-pane-right .viewport-header {
+  left: 20px;
+  right: auto;
+  transform: none;
+}
+
+/* Top-row viewport headers are positioned below the floating top navigation bar */
+#viewport-pane-top .viewport-header,
+#viewport-pane-perspective .viewport-header {
+  top: calc(var(--header-h, 56px) + 20px) !important;
+}
+
+/* Bottom-row viewport headers (in 4-quad layout) sit cleanly at the top of their quadrant */
+#viewport-pane-front .viewport-header,
+#viewport-pane-right .viewport-header {
+  top: 14px !important;
+}
+
+.viewport-header:hover {
+  background: var(--hover);
+  border-color: var(--border);
+  transform: translateY(-1px);
+}
+
+/* Center header when a viewport is maximized (Layout 1) */
+.viewport-grid-overlay.layout-1.is-maximized .viewport-pane.maximized .viewport-header {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+}
+
+.viewport-grid-overlay.layout-1.is-maximized .viewport-pane.maximized .viewport-header:hover {
+  transform: translateX(-50%) translateY(-1px) !important;
+}
+
+/* Viewport Title & Dropdown Trigger */
+.viewport-title-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.viewport-title-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  margin: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--fg);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.viewport-title-btn:hover {
+  color: var(--fg);
+  background: var(--hover);
+}
+
+.viewport-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: inherit;
+  line-height: 1;
+}
+
+.viewport-chevron {
+  color: var(--muted);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.viewport-title-wrap.open .viewport-chevron {
+  transform: rotate(180deg);
+  color: var(--fg);
+}
+
+/* Viewport Dropdown Menu */
+.viewport-view-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 136px;
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.viewport-view-menu.hidden {
+  display: none !important;
+}
+
+.viewport-menu-group-title {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted, #71717a);
+  padding: 4px 8px 2px 8px;
+  user-select: none;
+}
+
+.viewport-menu-divider {
+  height: 1px;
+  background: var(--border, rgba(255, 255, 255, 0.08));
+  margin: 3px 0;
+}
+
+.viewport-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--fg);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.viewport-menu-item:hover {
+  background: var(--hover);
+  color: var(--fg);
+}
+
+.viewport-menu-item.active {
+  color: var(--active-fg);
+  font-weight: 700;
+  background: var(--active-bg);
+}
+
+.viewport-menu-item.active::after {
+  content: '✓';
+  font-size: 10px;
+  color: var(--active-fg);
+}
+
+.viewport-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.viewport-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.viewport-btn:hover {
+  color: var(--fg);
+  background: var(--hover);
+}
+
+/* Active Pan State */
+.viewport-pane.is-panning {
+  cursor: grab;
+}
+
+.viewport-pane.is-panning-active {
+  cursor: grabbing;
+}
+
+/* ── Interactive Viewport Splitters ── */
+.viewport-splitter-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--viewport-split-x, 50%);
+  width: 16px;
+  transform: translateX(-50%);
+  cursor: col-resize;
+  pointer-events: auto !important;
+  touch-action: none;
+  background: rgba(0, 0, 0, 0.001);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewport-splitter-v::after {
+  content: '';
+  width: 1px;
+  height: 100%;
+  background: var(--border, rgba(0, 0, 0, 0.12));
+  transition: background 0.15s ease, width 0.15s ease;
+}
+
+.viewport-splitter-v:hover::after,
+.viewport-splitter-v.dragging::after {
+  background: var(--fg);
+  width: 2px;
+}
+
+.viewport-splitter-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--viewport-split-y, 50%);
+  height: 16px;
+  transform: translateY(-50%);
+  cursor: row-resize;
+  pointer-events: auto !important;
+  touch-action: none;
+  background: rgba(0, 0, 0, 0.001);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewport-splitter-h::after {
+  content: '';
+  height: 1px;
+  width: 100%;
+  background: var(--border, rgba(0, 0, 0, 0.12));
+  transition: background 0.15s ease, height 0.15s ease;
+}
+
+.viewport-splitter-h:hover::after,
+.viewport-splitter-h.dragging::after {
+  background: var(--fg);
+  height: 2px;
+}
+
+.viewport-splitter-intersection {
+  position: absolute;
+  left: var(--viewport-split-x, 50%);
+  top: var(--viewport-split-y, 50%);
+  width: 20px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  cursor: move;
+  pointer-events: auto !important;
+  touch-action: none;
+  z-index: 105;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.viewport-splitter-intersection::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--muted, #71717a);
+  transition: background 0.15s ease;
+}
+
+.viewport-splitter-intersection:hover,
+.viewport-splitter-intersection.dragging {
+  border-color: var(--fg);
+  box-shadow: 0 0 0 2px var(--hover), 0 4px 10px rgba(0, 0, 0, 0.15);
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.viewport-splitter-intersection:hover::after,
+.viewport-splitter-intersection.dragging::after {
+  background: var(--fg);
+}
+
+/* While resizing viewports, disable selection and lock global cursor */
+body.is-resizing-viewport {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+body.is-resizing-viewport-x {
+  cursor: col-resize !important;
+}
+
+body.is-resizing-viewport-y {
+  cursor: row-resize !important;
+}
+
+body.is-resizing-viewport-both {
+  cursor: move !important;
+}

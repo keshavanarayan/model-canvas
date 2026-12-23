@@ -1,0 +1,32 @@
+<div id="linked-model-streamer-overlay" class="linked-model-streamer-overlay hidden" aria-live="polite">
+  <div class="linked-model-streamer-card">
+    <div class="linked-model-streamer-header">
+      <div class="linked-model-streamer-icon-wrap">
+        <div id="linked-streamer-spinner" class="linked-model-streamer-spinner"></div>
+        <svg id="linked-streamer-check" class="linked-model-streamer-check hidden" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <div class="linked-model-streamer-title-group">
+        <span class="linked-model-streamer-title" id="linked-streamer-title">Streaming Linked Models</span>
+        <span class="linked-model-streamer-count" id="linked-streamer-count">1 of 1</span>
+      </div>
+      <button id="btn-close-linked-streamer" class="icon-btn xs linked-model-streamer-close" title="Dismiss" aria-label="Dismiss">
+        <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="linked-model-streamer-body">
+      <div class="linked-model-streamer-name-row">
+        <span class="linked-model-streamer-name" id="linked-streamer-name">Loading model…</span>
+        <span class="linked-model-streamer-pct" id="linked-streamer-pct">0%</span>
+      </div>
+      <div class="linked-model-streamer-track">
+        <div id="linked-streamer-bar" class="linked-model-streamer-bar"></div>
+      </div>
+      <div class="linked-model-streamer-msg" id="linked-streamer-msg">Initializing…</div>
+    </div>
+  </div>
+</div>

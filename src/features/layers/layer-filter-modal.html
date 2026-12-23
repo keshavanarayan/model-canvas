@@ -1,0 +1,65 @@
+<div id="modal-layer-filter-overlay" class="overlay layer-filter-overlay hidden">
+  <div class="modal modal-md layer-filter-modal-card" role="dialog" aria-labelledby="layer-filter-modal-title">
+    
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <div class="modal-icon-badge warning">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h2 id="layer-filter-modal-title" class="modal-title">Select Layers to Load</h2>
+            <p id="layer-filter-modal-subtitle" class="modal-subtitle">Large model detected. Select specific layers to open in seconds.</p>
+          </div>
+        </div>
+        <button id="btn-close-layer-filter" class="icon-btn sm" title="Close (Escape)" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body layer-filter-modal-body">
+      <!-- Search and Quick Actions Bar -->
+      <div class="layer-filter-controls">
+        <div class="layer-filter-search-box">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="layer-filter-search-input" placeholder="Search layers..." autocomplete="off" />
+        </div>
+        <div class="layer-filter-quick-pills">
+          <button type="button" id="btn-layer-filter-all" class="layer-pill-btn">All</button>
+          <button type="button" id="btn-layer-filter-none" class="layer-pill-btn">None</button>
+          <button type="button" id="btn-layer-filter-3d" class="layer-pill-btn active">3D Only</button>
+        </div>
+      </div>
+
+      <!-- Scrollable Layer Checkbox List -->
+      <div id="layer-filter-list" class="layer-filter-list" role="group" aria-label="Model Layers">
+        <!-- Populated dynamically via JS -->
+      </div>
+      
+      <div class="layer-filter-count-summary">
+        Showing <span id="layer-filter-selected-count">0</span> of <span id="layer-filter-total-count">0</span> layers selected
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer modal-footer-equal">
+      <button id="btn-layer-filter-load-all" class="pill-btn secondary" type="button">Load All Layers</button>
+      <button id="btn-layer-filter-confirm" class="pill-btn primary" type="button">Load Selected Layers</button>
+    </div>
+
+  </div>
+</div>
+

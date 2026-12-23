@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /pricing
+Allow: /demo
+Allow: /contact
+
+Disallow: /api/
+Disallow: /*?roomId=*
+
+Sitemap: https://prevue.spaciotechtonics.info/sitemap.xml

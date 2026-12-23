@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="prevue-left-facet" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#181c22" />
+      <stop offset="100%" stop-color="#495565" />
+    </linearGradient>
+    <linearGradient id="prevue-mid-facet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#556272" />
+      <stop offset="100%" stop-color="#1f242c" />
+    </linearGradient>
+    <linearGradient id="prevue-right-curve" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="50%" stop-color="#546274" />
+      <stop offset="100%" stop-color="#171c22" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left Angled Chevron / Upward Leg -->
+  <polygon points="50,434 50,306 190,142 190,270" fill="url(#prevue-left-facet)" />
+
+  <!-- Center Diagonal Ramp -->
+  <polygon points="196,142 300,222 300,350 196,270" fill="url(#prevue-mid-facet)" />
+
+  <!-- Right Origami Ribbon / Curved Wall -->
+  <path d="M300,46 L438,150 L438,276 C438,364 366,434 300,350 Z" fill="url(#prevue-right-curve)" />
+</svg>

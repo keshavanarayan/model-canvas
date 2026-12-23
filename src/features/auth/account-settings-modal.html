@@ -1,0 +1,67 @@
+<div id="modal-account-settings" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="account-settings-title">
+  <div class="modal modal-md">
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <h2 id="account-settings-title" class="modal-title">Account Settings</h2>
+          <p class="modal-subtitle">Manage your personal profile and account credentials.</p>
+        </div>
+        <button id="btn-close-account-settings" class="icon-btn sm" title="Close (Escape)" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="modal-body modal-body-stack">
+      <div id="account-settings-alert" class="auth-alert hidden" role="alert"></div>
+
+      <!-- Profile Section -->
+      <form id="form-account-profile" class="auth-form" novalidate>
+        <div class="auth-input-group">
+          <label for="settings-fullname" class="auth-input-label">Full Name</label>
+          <div class="auth-input-wrap">
+            <input type="text" id="settings-fullname" name="fullname" class="auth-input" placeholder="Your name" autocomplete="name" required />
+          </div>
+        </div>
+
+        <div class="auth-input-group">
+          <label for="settings-email" class="auth-input-label">Email Address</label>
+          <div class="auth-input-wrap">
+            <input type="email" id="settings-email" name="email" class="auth-input is-readonly" disabled readonly />
+          </div>
+        </div>
+
+        <div class="settings-action-row">
+          <button type="submit" id="btn-save-profile" class="pill-btn primary">
+            <span>Save Profile</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="auth-divider">
+        <span class="auth-divider-line"></span>
+        <span class="auth-divider-text">password</span>
+        <span class="auth-divider-line"></span>
+      </div>
+
+      <!-- Password Section -->
+      <form id="form-account-password" class="auth-form" novalidate>
+        <div class="auth-input-group">
+          <label for="settings-new-password" class="auth-input-label">New Password</label>
+          <div class="auth-input-wrap password-wrap">
+            <input type="password" id="settings-new-password" name="new_password" class="auth-input" placeholder="At least 8 characters" autocomplete="new-password" required />
+          </div>
+        </div>
+
+        <div class="settings-action-row">
+          <button type="submit" id="btn-change-password" class="pill-btn secondary">
+            <span>Update Password</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

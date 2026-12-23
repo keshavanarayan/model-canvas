@@ -1,0 +1,224 @@
+<!-- Box 1 -->
+<div class="empty-state-box" id="local-load-section">
+  <div class="empty-state-body">
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path
+          d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+        <line x1="12" y1="22.08" x2="12" y2="12" />
+      </svg>
+    </div>
+    <h2>Load Local Model</h2>
+    <p>This is a <b>temporary session</b>.<br>Models are not stored in the cloud and cannot be shared.</p>
+  </div>
+  <div class="empty-state-footer">
+    <label class="open-btn">
+      <input type="file" id="file-input-center" accept=".3dm,.skp,.ifc,.rvt,.dxf,.dwg,.pdf,.igz,.ingetrazo,.blend" class="hidden-input" />
+      Open file
+    </label>
+  </div>
+</div>
+
+<!-- Box 2 -->
+<div class="empty-state-box" id="cloud-load-section">
+  <div class="empty-state-body">
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+      </svg>
+    </div>
+    <h2>
+      Load Model from Cloud
+      <button id="btn-cloud-privacy-info" class="privacy-info-icon-btn" title="Privacy & Security Policy"
+        aria-label="Privacy and Security Policy">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16v-4"></path>
+          <path d="M12 8h.01"></path>
+        </svg>
+      </button>
+    </h2>
+    <p>Compatible with Google Drive (.3dm, .skp, .ifc, .rvt). Other cloud drives coming soon.</p>
+  </div>
+
+    <button class="pill-btn secondary cloud-load-btn" id="btn-pick-gdrive"
+      title="Browse and open models from your Google Drive">
+      <img src="/assets/gdrive_logo.png" alt="Google Drive" class="cloud-guide-brand-icon" />
+      <span>Google Drive</span>
+    </button>
+
+    <button class="pill-btn secondary cloud-load-btn disabled" id="btn-pick-egnyte" disabled aria-disabled="true"
+      title="Egnyte (Coming Soon)">
+      <img src="/assets/egnyte_logo.png" alt="Egnyte" class="cloud-guide-brand-icon" />
+      <span>Egnyte <span class="cloud-load-badge">(Coming Soon)</span></span>
+    </button>
+
+    <button class="pill-btn secondary cloud-load-btn disabled" id="btn-pick-zoho" disabled aria-disabled="true"
+      title="Zoho WorkDrive (Coming Soon)">
+      <img src="/assets/zoho_logo.png" alt="Zoho WorkDrive" class="cloud-guide-brand-icon" />
+      <span>Zoho WorkDrive <span class="cloud-load-badge">(Coming Soon)</span></span>
+    </button>
+
+    <button class="pill-btn secondary cloud-load-btn disabled" id="btn-pick-sharepoint" disabled aria-disabled="true"
+      title="SharePoint &amp; OneDrive (Coming Soon)">
+      <img src="/assets/sharepoint_logo.png" alt="SharePoint" class="cloud-guide-brand-icon" />
+      <span>SharePoint <span class="cloud-load-badge">(Coming Soon)</span></span>
+    </button>
+
+    <button class="pill-btn secondary cloud-load-btn disabled" id="btn-pick-dropbox" disabled aria-disabled="true"
+      title="Dropbox (Coming Soon)">
+      <img src="/assets/dropbox_logo.png" alt="Dropbox" class="cloud-guide-brand-icon" />
+      <span>Dropbox <span class="cloud-load-badge">(Coming Soon)</span></span>
+    </button>
+
+    <button class="pill-btn secondary cloud-load-btn disabled" id="btn-pick-box" disabled aria-disabled="true"
+      title="Box (Coming Soon)">
+      <svg class="cloud-guide-brand-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+      </svg>
+      <span>Box <span class="cloud-load-badge">(Coming Soon)</span></span>
+    </button>
+
+    <button class="pill-btn secondary cloud-load-btn disabled" id="btn-load-url" disabled aria-disabled="true"
+      title="Load using drive shared URLs (Coming Soon)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+      </svg>
+      <span>Load using drive shared URLs <span class="cloud-load-badge">(Coming Soon)</span></span>
+    </button>
+
+
+
+
+    <button class="pill-btn secondary cloud-load-btn disabled" id="btn-landing-plugins" disabled title="CAD Plugins &amp; Desktop Sync (Coming Soon)">
+
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+
+
+
+      <span>CAD Plugins &amp; Desktop Sync <span class="cloud-load-badge">(Coming Soon)</span></span>
+
+    </button>
+
+    <div id="url-input-container" class="url-input-container hidden">
+      <input type="text" id="input-url-field" placeholder="Paste .3dm, .skp, .ifc, .rvt, .igz, or .blend URL..." class="url-input" />
+      <input type="text" id="input-project-name" placeholder="Project Name (optional)" class="url-input" />
+      <div class="cloud-url-actions">
+        <button class="pill-btn primary" id="btn-submit-url">Load</button>
+        <button class="pill-btn secondary" id="btn-cancel-url">Cancel</button>
+      </div>
+
+      <div class="cloud-guides-group">
+        <span class="cloud-guides-label">URL Guides</span>
+        <div class="cloud-guides-row">
+          <button class="pill-btn secondary cloud-guide-pill" id="btn-guide-zoho"
+            title="Zoho WorkDrive URL guide">
+            <img src="/assets/zoho_logo.png" alt="Zoho WorkDrive" class="cloud-guide-brand-icon" />
+            <span>Zoho</span>
+          </button>
+          <button class="pill-btn secondary cloud-guide-pill" id="btn-guide-gdrive">
+            <img src="/assets/gdrive_logo.png" alt="Google Drive" class="cloud-guide-brand-icon" />
+            <span>Google Drive</span>
+          </button>
+          <button class="pill-btn secondary cloud-guide-pill" id="btn-guide-sharepoint"
+            title="SharePoint &amp; OneDrive URL guide">
+            <img src="/assets/sharepoint_logo.png" alt="SharePoint &amp; OneDrive" class="cloud-guide-brand-icon" />
+            <span>SharePoint</span>
+          </button>
+          <button class="pill-btn secondary cloud-guide-pill" id="btn-guide-egnyte"
+            title="Egnyte URL guide">
+            <img src="/assets/egnyte_logo.png" alt="Egnyte" class="cloud-guide-brand-icon" />
+            <span>Egnyte</span>
+          </button>
+          <button class="pill-btn secondary cloud-guide-pill" id="btn-guide-dropbox"
+            title="Dropbox URL guide">
+            <img src="/assets/dropbox_logo.png" alt="Dropbox" class="cloud-guide-brand-icon" />
+            <span>Dropbox</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Box 3 -->
+<div class="empty-state-box" id="saved-projects-section">
+  <div class="empty-state-body">
+    <div class="modal-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="3" width="7" height="7" />
+        <rect x="14" y="3" width="7" height="7" />
+        <rect x="3" y="14" width="7" height="7" />
+        <rect x="14" y="14" width="7" height="7" />
+      </svg>
+    </div>
+    <div class="saved-projects-header">
+      <h2>Saved Projects</h2>
+    </div>
+    <p>Click a project to load it from the cloud.</p>
+  </div>
+  <div class="empty-state-footer empty-state-footer-list">
+    <div class="saved-projects-toolbar">
+      <div class="saved-projects-search-wrap">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" class="search-input-icon">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="saved-projects-search-input" class="saved-projects-search-input" placeholder="Search projects..." aria-label="Search projects" />
+        <button type="button" id="btn-clear-project-search" class="icon-btn xs hidden" title="Clear search" aria-label="Clear search">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <button id="btn-reload-projects" class="pill-btn secondary saved-projects-reload-btn"
+        title="Reload projects from cloud">
+        <svg class="reload-icon-spin" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+        <span>Reload</span>
+      </button>
+    </div>
+    <div class="saved-projects-filter-row" id="saved-projects-filter-chips">
+      <div class="saved-projects-filter-pills">
+        <button type="button" class="project-filter-pill active" data-filter="all">All</button>
+        <button type="button" class="project-filter-pill" data-filter="3dm">3DM</button>
+        <button type="button" class="project-filter-pill" data-filter="skp">SKP</button>
+        <button type="button" class="project-filter-pill" data-filter="ifc">IFC</button>
+        <button type="button" class="project-filter-pill" data-filter="rvt">RVT</button>
+        <button type="button" class="project-filter-pill" data-filter="dwg">DWG</button>
+        <button type="button" class="project-filter-pill" data-filter="dxf">DXF</button>
+        <button type="button" class="project-filter-pill" data-filter="blend">Blend</button>
+        <button type="button" class="project-filter-pill" data-filter="igz">IngeTrazo</button>
+        <button type="button" class="project-filter-pill" data-filter="shared">Shared</button>
+      </div>
+      <div class="saved-projects-sort-wrap">
+        <select id="saved-projects-sort-select" class="saved-projects-sort-select" aria-label="Sort projects">
+          <option value="date-desc">Newest First</option>
+          <option value="date-asc">Oldest First</option>
+          <option value="name-asc">Name (A–Z)</option>
+          <option value="name-desc">Name (Z–A)</option>
+        </select>
+      </div>
+    </div>
+    <div id="saved-projects-list" class="saved-projects-list">
+      <p class="no-projects-msg">Loading…</p>
+    </div>
+  </div>
+</div>
+
+<!-- Additional dialogs mounted modularly:
+     - cloud-privacy-modal.html
+     - zoho-picker-modal.html
+     - google-account-modal.html
+-->

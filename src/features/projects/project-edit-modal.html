@@ -1,0 +1,33 @@
+<!-- Edit Project Modal -->
+<div id="modal-edit-url" class="overlay hidden">
+  <div class="modal modal-md">
+    <div class="modal-header">
+      <div class="modal-header-row">
+        <div class="modal-header-title-group">
+          <h3 class="modal-title">Edit Project</h3>
+        </div>
+        <button id="btn-close-edit-url-corner" class="icon-btn sm" title="Close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-subtitle">Update project name.</p>
+    </div>
+    <div class="modal-body modal-body-stack">
+      <div class="modal-form-group">
+        <label class="panel-label" for="edit-project-name-input">Project Name</label>
+        <input type="text" id="edit-project-name-input" class="url-input" placeholder="Project Name" />
+      </div>
+
+      <div class="modal-form-group hidden" id="group-edit-source-url">
+        <label class="panel-label" for="edit-project-url-input">Source File URL (Owner Only)</label>
+        <input type="text" id="edit-project-url-input" class="url-input is-readonly" readonly disabled />
+      </div>
+    </div>
+    <div class="modal-footer modal-footer-equal">
+      <button class="pill-btn secondary" id="btn-cancel-edit-url">Cancel</button>
+      <button class="pill-btn primary" id="btn-submit-edit-url">Save Changes</button>
+    </div>
+  </div>
+</div>

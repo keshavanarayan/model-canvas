@@ -1,0 +1,25 @@
+<div id="markup-input-popup" class="comment-popup hidden">
+  <div class="popup-arrow"></div>
+  <div class="popup-content comment-popup-box">
+    <input type="text" id="markup-title-input" class="comment-popup-input" placeholder="Title (optional)..." />
+    <textarea id="markup-desc-input" class="comment-popup-textarea" placeholder="Description..."></textarea>
+    <div class="comment-popup-priority-row">
+      <label class="comment-priority-label" for="markup-priority-select">Priority</label>
+      <div class="comment-select-wrap">
+        <select id="markup-priority-select" class="comment-priority-select" aria-label="Issue Priority">
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+          <option value="high">High</option>
+          <option value="critical">Critical</option>
+        </select>
+        <svg class="select-chevron" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    </div>
+    <div class="popup-actions comment-popup-actions">
+      <button id="btn-markup-popup-confirm" class="pill-btn primary small flex-center-btn" type="button">Save Markup</button>
+      <button id="btn-markup-popup-cancel" class="pill-btn secondary small flex-center-btn" type="button">Cancel</button>
+    </div>
+  </div>
+</div>

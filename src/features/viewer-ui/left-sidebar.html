@@ -1,0 +1,56 @@
+<!-- Navigation Hint (Collapsible Card) -->
+<div id="nav-hint" class="nav-card">
+  <div id="nav-toggle-header" class="panel-header-clickable">
+    <div class="panel-label">Navigation</div>
+    <svg id="nav-chevron" class="chevron-icon" viewBox="0 0 24 24" width="16" height="16" fill="none"
+      stroke="currentColor" stroke-width="2">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </div>
+  <div id="nav-content" class="panel-content">
+    <div class="nav-row"><span>Home</span><kbd>Alt+H</kbd></div>
+    <div class="nav-row"><span>Display Mode</span><kbd>D</kbd></div>
+    <div class="nav-row"><span>Projection</span><kbd>P</kbd></div>
+    <div class="nav-row"><span>Section Box</span><kbd>C</kbd></div>
+    <div class="nav-row"><span>Reset Section</span><kbd>Shift+C</kbd></div>
+    <div class="nav-row"><span>Measure Distance</span><kbd>M</kbd></div>
+    <div class="nav-row"><span>Markup Pen</span><kbd>K</kbd></div>
+    <div class="nav-row"><span>Toggle Comments</span><kbd>L</kbd></div>
+    <div class="nav-row"><span>Toggle Map</span><kbd>G</kbd></div>
+    <div class="nav-row"><span>Rotate View</span><kbd>Drag</kbd></div>
+    <div class="nav-row"><span>Pan View</span><kbd>Right drag</kbd></div>
+    <div class="nav-row"><span>Zoom In/Out</span><kbd>Scroll</kbd></div>
+    <div class="nav-row"><span>Zoom Extents</span><kbd>Z</kbd></div>
+    <div class="nav-row"><span>Select Object</span><kbd>Click</kbd></div>
+    <div class="nav-row"><span>Zoom Selected</span><kbd>F</kbd></div>
+    <div class="nav-row"><span>Deselect All</span><kbd>Esc</kbd></div>
+    <div class="sidebar-footer-action">
+      <button id="btn-nav-tutorial" class="pill-btn secondary btn-full-width">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" class="prop-btn-icon">
+          <circle cx="12" cy="12" r="10" />
+          <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" />
+        </svg>
+        Start Interactive Tutorial
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Properties Panel (Moved to Left Sidebar) -->
+<div id="properties-panel" class="nav-card properties-panel hidden collapsed">
+  <div id="properties-toggle-header" class="panel-header-clickable">
+    <div class="panel-label">Properties</div>
+    <svg id="properties-chevron" class="chevron-icon" viewBox="0 0 24 24" width="16" height="16" fill="none"
+      stroke="currentColor" stroke-width="2">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </div>
+  <div id="properties-content" class="panel-content properties-content">
+    <div id="prop-core" class="properties-list"></div>
+    <div id="prop-user-divider" class="tool-divider hidden"></div>
+    <div id="prop-user-label" class="panel-label hidden">User Attributes</div>
+    <div id="prop-user-attrs" class="properties-list"></div>
+  </div>
+</div>

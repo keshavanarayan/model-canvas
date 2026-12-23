@@ -1,0 +1,137 @@
+<div class="auth-container">
+  <!-- Left Side: Product Explanation & Readership Hooks -->
+  <div class="auth-info-panel">
+    <div class="auth-badge">
+      <span class="auth-badge-dot"></span>
+      <span>Browser-Native 3D CAD &amp; BIM</span>
+    </div>
+
+    <h1 class="auth-headline">
+      Review 3D models <br>
+      <span class="auth-headline-sub">without software licenses.</span>
+    </h1>
+
+    <p class="auth-description">
+      Open Rhino, SketchUp, and IFC files directly in your browser with real-time markup and comments to collect feedback from people without the software.
+    </p>
+
+    <div class="auth-features-list">
+      <div class="auth-feature-row">
+        <div class="auth-feature-icon">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16.667 5L7.5 14.167 3.333 10"/>
+          </svg>
+        </div>
+        <div>
+          <div class="auth-feature-title">Universal 3D CAD &amp; BIM</div>
+          <div class="auth-feature-desc">Open Rhino (.3dm), SketchUp (.skp), and IFC (.ifc) directly in browser with section cuts &amp; laser dimensions.</div>
+        </div>
+      </div>
+
+      <div class="auth-feature-row">
+        <div class="auth-feature-icon">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16.667 5L7.5 14.167 3.333 10"/>
+          </svg>
+        </div>
+        <div>
+          <div class="auth-feature-title">3D Markups &amp; Free Client Reviews</div>
+          <div class="auth-feature-desc">Place spatial pins, review with team, and share private links with clients who never need an account.</div>
+        </div>
+      </div>
+
+      <div class="auth-feature-row">
+        <div class="auth-feature-icon">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16.667 5L7.5 14.167 3.333 10"/>
+          </svg>
+        </div>
+        <div>
+          <div class="auth-feature-title">Cloud Sync &amp; 100% Private Geometry</div>
+          <div class="auth-feature-desc">Connect Google Drive, OneDrive, SharePoint &amp; Zoho WorkDrive. Models stay entirely on your drives.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side: Clean Sign-In Card -->
+  <div class="auth-card">
+    <div class="auth-logo">
+      <img src="/assets/Gemini_Generated_Image_z7yynjz7yynjz7yy - Copy1.png" alt="Prevue Logo" class="auth-logo-img"
+        width="56" height="56" />
+    </div>
+    <h2>Welcome to Prevue</h2>
+    <p class="auth-card-subtitle">Sign in to access your projects &amp; sync cloud models</p>
+
+    <!-- Primary: Google Sign-In -->
+    <div id="google-auth-button-container" class="google-auth-container"></div>
+    <button id="btn-login-google" class="google-btn-pill">
+      <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05" />
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
+      </svg>
+      Sign in with Google
+    </button>
+
+    <!-- Divider -->
+    <div class="auth-divider"><span>or</span></div>
+
+    <!-- Secondary: Email toggle button -->
+    <button id="btn-show-email-login" class="email-toggle-btn">Continue with Email &amp; Password</button>
+
+    <!-- Email sign-in / sign-up form — hidden until toggle clicked -->
+    <div id="email-login-form" class="email-form hidden">
+      <!-- Tabs for Sign In vs Sign Up -->
+      <div class="auth-tabs">
+        <button type="button" id="tab-auth-signin" class="auth-tab active">Sign In</button>
+        <button type="button" id="tab-auth-signup" class="auth-tab">Create Account</button>
+      </div>
+
+      <input
+        id="auth-name-input"
+        type="text"
+        placeholder="Your Full Name (optional)"
+        class="email-input hidden"
+        autocomplete="name"
+      />
+      <input
+        id="auth-email-input"
+        type="email"
+        placeholder="name@company.com"
+        class="email-input"
+        autocomplete="email"
+      />
+      <div class="auth-input-group">
+        <input
+          id="auth-password-input"
+          type="password"
+          placeholder="Password (min. 6 characters)"
+          class="email-input password-input"
+          autocomplete="current-password"
+        />
+        <button type="button" id="btn-toggle-password" class="auth-eye-btn" title="Toggle password visibility" aria-label="Toggle password visibility">
+          <svg id="eye-icon-show" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg id="eye-icon-hide" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="auth-form-aux">
+        <button type="button" id="btn-forgot-password" class="forgot-pass-btn">Forgot password?</button>
+      </div>
+
+      <button type="button" id="btn-submit-email-auth" class="send-link-btn">Sign In</button>
+
+      <div id="email-auth-feedback" class="email-feedback hidden"></div>
+
+      <button type="button" id="btn-back-to-google" class="back-btn">← Back to Google</button>
+    </div>
+  </div>
+</div>
