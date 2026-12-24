@@ -438,6 +438,47 @@ body.is-dark-mode .avatar {
   color: var(--fg);
 }
 
+.support-legal-chevron {
+  margin-left: auto;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+#btn-open-legal[aria-expanded="true"] .support-legal-chevron {
+  transform: rotate(180deg);
+}
+
+.support-legal-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 2px 6px 4px;
+  padding: 8px 10px;
+  border-radius: var(--r-sm, 6px);
+  border: 1px solid var(--border);
+  background: var(--hover);
+  font-size: var(--fs-sm, 0.65rem);
+  color: var(--muted);
+}
+
+.support-legal-panel.hidden {
+  display: none !important;
+}
+
+.support-legal-row {
+  white-space: nowrap;
+}
+
+.support-legal-link {
+  color: var(--fg);
+  font-weight: var(--fw-medium, 500);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.support-legal-link:hover {
+  opacity: 0.8;
+}
+
 .support-dropdown-divider {
   height: 1px;
   background: var(--border);

@@ -156,12 +156,19 @@
         <span>What's New</span>
       </button>
       <div class="support-dropdown-divider"></div>
-      <button type="button" class="support-dropdown-item" id="btn-open-legal">
+      <button type="button" class="support-dropdown-item" id="btn-open-legal" aria-expanded="false" aria-controls="support-legal-panel">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
         </svg>
         <span>Legal</span>
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" class="support-legal-chevron">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
       </button>
+      <div class="support-legal-panel hidden" id="support-legal-panel">
+        <a href="https://www.gnu.org/licenses/gpl-3.0.txt" target="_blank" rel="noopener noreferrer" class="support-legal-link">GPL-3.0-or-later</a>
+        <div class="support-legal-row">Source code - <a href="https://github.com/keshavanarayan/model-canvas" target="_blank" rel="noopener noreferrer" class="support-legal-link">here</a>.</div>
+      </div>
     </div>
   </div>
   <!-- 3D View Share Project Button -->

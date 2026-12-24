@@ -2,7 +2,6 @@ import topHeaderHtml from './top-header.html?raw';
 import leftSidebarHtml from './left-sidebar.html?raw';
 import bottomToolbarHtml from './bottom-toolbar.html?raw';
 import changelogModalHtml from './modals/changelog-modal.html?raw';
-import legalModalHtml from './modals/legal-modal.html?raw';
 import shortcutsModalHtml from './modals/shortcuts-modal.html?raw';
 import pluginsModalHtml from './modals/plugins-modal.html?raw';
 import bugReportModalHtml from '../bug-report/bug-report-modal.html?raw';
@@ -107,14 +106,6 @@ export function mountViewerUI(parent: HTMLElement = document.getElementById('app
         changelogWrap.innerHTML = changelogModalHtml;
         if (changelogWrap.firstElementChild) {
             parent.appendChild(changelogWrap.firstElementChild);
-        }
-    }
-
-    if (!document.getElementById('modal-legal')) {
-        const legalWrap = document.createElement('div');
-        legalWrap.innerHTML = legalModalHtml;
-        if (legalWrap.firstElementChild) {
-            parent.appendChild(legalWrap.firstElementChild);
         }
     }
 

@@ -130,7 +130,6 @@ eventBus.on('UI_NAVIGATE_HOME', () => {
     document.getElementById('modal-shortcuts')?.classList.add('hidden');
     document.getElementById('modal-mcp-config')?.classList.add('hidden');
     document.getElementById('modal-changelog')?.classList.add('hidden');
-    document.getElementById('modal-legal')?.classList.add('hidden');
     document.getElementById('style-dropup-menu')?.classList.add('hidden');
     document.getElementById('camera-dropup-menu')?.classList.add('hidden');
     document.getElementById('viewports-dropup-menu')?.classList.add('hidden');

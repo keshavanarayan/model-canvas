@@ -152,7 +152,15 @@ export class SupportMenuController {
         if (!supportBtn || !supportMenu) return;
         this._initialized = true;
 
+        const closeLegalPanel = () => {
+            const panel = document.getElementById('support-legal-panel');
+            const legalBtn = document.getElementById('btn-open-legal');
+            panel?.classList.add('hidden');
+            legalBtn?.setAttribute('aria-expanded', 'false');
+        };
+
         const closeSupportMenu = () => {
+            closeLegalPanel();
             supportMenu.classList.add('hidden');
             supportBtn.setAttribute('aria-expanded', 'false');
         };
@@ -184,8 +192,9 @@ export class SupportMenuController {
             }
         });
 
-        // Close support dropdown when an item is selected
+        // Close support dropdown when an item is selected (except inline Legal toggle)
         supportMenu.querySelectorAll('.support-dropdown-item').forEach(item => {
+            if (item.id === 'btn-open-legal') return;
             item.addEventListener('click', closeSupportMenu);
         });
 
@@ -230,42 +239,33 @@ export class SupportMenuController {
 
         eventBus.on('OPEN_CHANGELOG_MODAL', openChangelog);
 
-        // Legal & Licenses Modal Handlers
-        const legalModal = document.getElementById('modal-legal');
+        // Inline Legal Dropdown Toggle
         const btnOpenLegal = document.getElementById('btn-open-legal');
-        const btnCloseLegal = document.getElementById('btn-close-legal');
-        const btnFooterCloseLegal = document.getElementById('btn-legal-close-footer');
-
-        const openLegal = (e?: Event) => {
+        const toggleLegal = (e?: Event) => {
             if (e) {
                 e.preventDefault();
                 e.stopPropagation();
             }
-            supportMenu.classList.add('hidden');
-            supportBtn.setAttribute('aria-expanded', 'false');
-            const modal = document.getElementById('modal-legal');
-            modal?.classList.remove('hidden');
+            const panel = document.getElementById('support-legal-panel');
+            const legalBtn = document.getElementById('btn-open-legal');
+            if (!panel || !legalBtn) return;
+            const willOpen = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !willOpen);
+            legalBtn.setAttribute('aria-expanded', String(willOpen));
         };
 
         if (btnOpenLegal) {
-            btnOpenLegal.onclick = openLegal;
+            btnOpenLegal.onclick = toggleLegal;
         }
 
-        document.addEventListener('click', (e) => {
-            const btn = (e.target as HTMLElement | null)?.closest('#btn-open-legal, .btn-open-legal') as HTMLButtonElement | null;
-            if (btn && !btn.disabled && !btn.classList.contains('disabled')) {
-                openLegal(e);
-            }
+        eventBus.on('OPEN_LEGAL_MODAL', () => {
+            supportMenu.classList.remove('hidden');
+            supportBtn.setAttribute('aria-expanded', 'true');
+            const panel = document.getElementById('support-legal-panel');
+            const legalBtn = document.getElementById('btn-open-legal');
+            panel?.classList.remove('hidden');
+            legalBtn?.setAttribute('aria-expanded', 'true');
         });
-
-        const closeLegal = () => {
-            const modal = document.getElementById('modal-legal');
-            modal?.classList.add('hidden');
-            eventBus.emit('UI_MODAL_CLOSED');
-        };
-        bindModalBackdrop(legalModal, closeLegal, [btnCloseLegal, btnFooterCloseLegal]);
-
-        eventBus.on('OPEN_LEGAL_MODAL', openLegal);
 
         // Shortcuts Cheat Sheet Handlers
         const shortcutsModal = document.getElementById('modal-shortcuts');
@@ -281,7 +281,7 @@ export class SupportMenuController {
 
         const closeAll = () => {
             closeChangelog();
-            closeLegal();
+            closeLegalPanel();
             closeShortcuts();
             PluginsModalController.close();
             supportMenu.classList.add('hidden');
